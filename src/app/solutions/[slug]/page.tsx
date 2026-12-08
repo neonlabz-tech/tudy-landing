@@ -1,0 +1,24 @@
+import { notFound } from "next/navigation";
+import { DemoBand,PageIntro } from "@/components/layout";
+import { FeatureGrid } from "@/components/sections";
+import { features,solutions } from "@/content/content";
+import { metadata as pageMetadata } from "@/lib/seo";
+type Props={params:Promise<{slug:string}>};
+export const dynamicParams=false;
+export function generateStaticParams(){return solutions.map(({slug})=>({slug}));}
+async function getSolution(params:Props["params"]){
+  const {slug}=await params;
+  const solution=solutions.find((item)=>item.slug === slug);
+  if (!solution) notFound();
+  return solution;
+}
+export async function generateMetadata({params}:Props){
+  const {slug,name,description}=await getSolution(params);
+  return pageMetadata(name,description,"/solutions/" + slug);
+}
+export default async function SolutionPage({params}:Props){
+  const {slug,name,description,example,links}=await getSolution(params);
+  return <><PageIntro title={name} description={description} path={"/solutions/" + slug} parent={{href:"/solutions",label:"Solutions"}}/>
+    <section className="shell section"><div className="content section-head"><h2>A practical example</h2><p>{example}</p><h2>Workflows to explore</h2></div><FeatureGrid items={features.filter((feature)=>links.includes(feature.slug))}/></section><DemoBand/>
+  </>;
+}

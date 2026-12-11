@@ -2,54 +2,96 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { MobileMenu } from "@/components/mobile-menu";
+import { DemoBandInteractive } from "@/components/demo-band";
+import { InnerMascot } from "@/components/inner-mascot";
 import { HeroEntrance, Reveal } from "@/components/motion";
 import { NavLinks, StickyHeader } from "@/components/nav-client";
-import { portals, site } from "@/config/site";
+import { site } from "@/config/site";
 import { absolute } from "@/lib/seo";
 
 const links: readonly [string, string][] = [
-  ["Features", "/features"], ["Solutions", "/solutions"], ["Pricing", "/pricing"],
-  ["How it works", "/how-it-works"], ["Resources", "/guides"], ["Contact", "/contact"],
+  ["Home", "/"], ["Features", "/features"],
+  ["Pricing", "/pricing"], ["How it works", "/how-it-works"], ["Contact", "/contact"],
 ];
 
 function navigation() { return <NavLinks links={links} />; }
 
 export function Brand() {
-  return <Link href="/" className="brand"><Image src="/icon.svg" alt="" width={37} height={37} />{site.name}<span>.</span></Link>;
+  return (
+    <Link href="/" className="brand" aria-label={site.name}>
+      <Image
+        src="/images/tudy-logo.png"
+        alt={site.name}
+        width={1024}
+        height={583}
+        className="brand-logo"
+        priority
+      />
+    </Link>
+  );
 }
 
 export function Header() {
   return <StickyHeader><div className="shell navbar">
     <Brand />
     <nav aria-label="Main navigation" className="desktop-nav">{navigation()}</nav>
-    <div className="desktop-nav actions"><Link href="/login">Login</Link><Link className="button primary small" href="/book-demo" data-event="book_demo_click">Book a demo</Link></div>
+    <div className="desktop-nav actions"><Link className="button primary small" href="/book-demo" data-event="book_demo_click">Book a demo</Link></div>
     <MobileMenu>
-      {navigation()}<Link href="/login">Login</Link><Link className="button primary" href="/book-demo" data-event="book_demo_click">Book a demo</Link>
+      {navigation()}<Link className="button primary" href="/book-demo" data-event="book_demo_click">Book a demo</Link>
     </MobileMenu>
   </div></StickyHeader>;
 }
 export function Footer() {
-  return <footer className="footer"><div className="shell">
+  return <footer className="footer">
+    <div className="footer-glow" aria-hidden="true" />
+    <div className="shell footer-inner">
     <div className="footer-grid">
-      <div><Brand /><p>Tuition management software for Sri Lankan tutors and institutes, developed by {site.company}.</p></div>
-      <div><h2>Product</h2>{links.slice(0,4).map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
-      <div><h2>Explore</h2><Link href="/features/qr-attendance">QR attendance</Link><Link href="/features/fee-management">Tuition fees</Link><Link href="/blog">Blog</Link><Link href="/guides">Guides</Link><Link href="/faq">FAQs</Link><Link href="/about">About</Link></div>
-      <div><h2>Get in touch</h2><Link href="/contact">Contact</Link><Link href="/book-demo" data-event="book_demo_click">Book a demo</Link>{site.email && <a href={"mailto:" + site.email} data-event="contact_click">{site.email}</a>}{portals.map(({title,path}) => <Link key={path} href={site.app ? site.app + path : "/login"} data-event={site.app ? "portal_login_click" : undefined}>{title} login</Link>)}</div>
-    </div><div className="footer-bottom">© {new Date().getFullYear()} {site.company}</div>
-  </div></footer>;
+      <div className="footer-brand">
+        <Brand />
+        <p>Tuition management software for Sri Lankan tutors and institutes, developed by {site.company}.</p>
+        <div className="footer-badges">
+          <span className="footer-badge"><span className="footer-badge-dot" aria-hidden="true" />Sri Lanka · LKR</span>
+          <Link className="footer-cta" href="/book-demo" data-event="book_demo_click">Book a demo <ChevronRight size={14} aria-hidden /></Link>
+        </div>
+      </div>
+      <div><h2>Product</h2>{links.slice(1,5).map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
+      <div><h2>Explore</h2><Link href="/features/qr-attendance">QR attendance</Link><Link href="/features/student-portal">Student portal</Link><Link href="/features/teacher-portal">Teacher portal</Link><Link href="/blog">Blog</Link><Link href="/faq">FAQs</Link></div>
+      <div><h2>Get in touch</h2><Link href="/contact">Contact</Link><Link href="/book-demo" data-event="book_demo_click">Book a demo</Link><Link href="/login">Portal login</Link>{site.email && <a href={"mailto:" + site.email} data-event="contact_click">{site.email}</a>}{site.whatsapp && <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click">WhatsApp</a>}</div>
+    </div>
+    <div className="footer-bottom">
+      <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+      <div className="footer-bottom-links">
+        <Link href="/faq">FAQs</Link>
+        <Link href="/contact">Contact</Link>
+      </div>
+    </div>
+    </div></footer>;
 }
 export function Schema({data}: {data: object}) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data).replace(/</g,"\\u003c")}} />;
 }
 export function Breadcrumb({items}: {items: {label:string;href:string}[]}) {
   const all = [{ label:"Home", href:"/" }, ...items];
-  return <><nav aria-label="Breadcrumb" className="breadcrumbs">{all.map(({label,href},i) => i === all.length - 1 ? <span aria-current="page" key={href}>{label}</span> : <span key={href}><Link href={href}>{label}</Link><ChevronRight size={13} aria-hidden /></span>)}</nav>
-    <Schema data={{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:all.map(({label,href},i)=>({"@type":"ListItem",position:i+1,name:label,item:absolute(href)}))}} />
-  </>;
+  return <Schema data={{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:all.map(({label,href},i)=>({"@type":"ListItem",position:i+1,name:label,item:absolute(href)}))}} />;
 }
-export function PageIntro({title, description, path, parent}: {title:string;description:string;path:string;parent?:{label:string;href:string}}) {
-  return <section className="page-intro"><div className="shell"><HeroEntrance><Breadcrumb items={[...(parent ? [parent] : []),{label:title,href:path}]} /><h1>{title}</h1><p>{description}</p></HeroEntrance></div></section>;
+export function PageIntro({title, description, path, parent, mascot = false}: {title:string;description:string;path:string;parent?:{label:string;href:string};mascot?:boolean}) {
+  const showMascot = mascot || ["/book-demo", "/book-demo/thanks", "/contact"].includes(path);
+  const dark = ["/login", "/how-it-works"].includes(path);
+  return <section className={dark ? "page-intro page-intro-dark" : "page-intro"} data-page={path}>
+    <div className="shell">
+      <HeroEntrance className={showMascot ? "inner-intro-copy with-mascot" : "inner-intro-copy"}>
+        <div><Breadcrumb items={[...(parent ? [parent] : []),{label:title,href:path}]} /><h1>{title}</h1><p>{description}</p></div>
+        {showMascot && <InnerMascot />}
+      </HeroEntrance>
+    </div>
+  </section>;
 }
 export function DemoBand() {
-  return <section className="shell section"><Reveal><div className="demo-band"><div><h2>Walk through your next class day with {site.name}</h2><p>Bring your questions about attendance, fees, or how to organise your batches.</p></div><Link className="button primary" href="/book-demo" data-event="book_demo_click">Book a demo</Link></div></Reveal></section>;
+  return (
+    <section className="shell section demo-band-section">
+      <Reveal>
+        <DemoBandInteractive brandName={site.name} whatsappUrl={site.whatsapp} />
+      </Reveal>
+    </section>
+  );
 }

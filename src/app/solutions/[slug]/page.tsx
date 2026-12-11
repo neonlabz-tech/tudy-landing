@@ -19,6 +19,6 @@ export async function generateMetadata({params}:Props){
 export default async function SolutionPage({params}:Props){
   const {slug,name,description,example,links}=await getSolution(params);
   return <><PageIntro title={name} description={description} path={"/solutions/" + slug} parent={{href:"/solutions",label:"Solutions"}}/>
-    <section className="shell section"><div className="content section-head"><h2>A practical example</h2><p>{example}</p><h2>Workflows to explore</h2></div><FeatureGrid items={features.filter((feature)=>links.includes(feature.slug))}/></section><DemoBand/>
+    <section className="shell section"><div className="inner-solution-example"><h2>A practical example</h2><p>{example}</p></div><h2 className="section-head">Workflows to explore</h2><FeatureGrid items={features.filter((feature)=>links.includes(feature.slug))}/></section><DemoBand/>
   </>;
 }

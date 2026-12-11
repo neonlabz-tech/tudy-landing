@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { AlertTriangle, Calendar, Camera, CheckCircle2, Clock, CreditCard, Download, ScanLine, Trash2, UserCheck, Wallet } from "lucide-react";
+import { AlertTriangle, Calendar, Camera, CheckCircle2, ChevronDown, CreditCard, Download, ScanLine, Trash2, UserCheck, Volume2, Wallet } from "lucide-react";
 
 /** Screen 1: Camera scanner idle state recreated in pure code. */
 export function ScannerIdleScreen() {
@@ -13,13 +13,32 @@ export function ScannerIdleScreen() {
       exit={{ opacity: 0, y: -12, scale: 0.98 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="scanner-icon-box scan-preview">
-        <ScanLine size={28} aria-hidden />
+      <div className="scanner-head">
+        <div className="scanner-head-copy">
+          <div className="scanner-head-title">
+            <Camera size={16} aria-hidden />
+            <strong>Camera scanner</strong>
+          </div>
+          <span>Align student QR code within the frame or upload a QR image</span>
+        </div>
+        <div className="scanner-sound-btn" aria-hidden="true">
+          <Volume2 size={15} />
+        </div>
       </div>
-      <p>Camera is idle. Start the scanner to read student QR cards.</p>
-      <div className="scanner-btn-mock" aria-hidden="true">
-        <Camera size={16} />
-        <span>Start camera scanner</span>
+
+      <div className="scanner-dropzone">
+        <div className="scanner-icon-box scan-preview">
+          <ScanLine size={24} aria-hidden />
+        </div>
+        <p>Point your camera at a student&apos;s Tudy QR card, or upload a QR screenshot.</p>
+        <div className="scanner-btn-mock" aria-hidden="true">
+          <Camera size={15} />
+          <span>Start camera</span>
+        </div>
+        <div className="scanner-toggle-row" aria-hidden="true">
+          <span className="scanner-switch"><i /></span>
+          <span>Auto-start camera on page open</span>
+        </div>
       </div>
     </motion.div>
   );
@@ -41,9 +60,9 @@ export function StudentQrCardScreen() {
           <span className="qr-sub">Tuition Institute · Student Card</span>
         </div>
         <div className="qr-student-meta">
-          <b className="qr-student-name">Jhon</b>
+          <b className="qr-student-name">Bhargav</b>
           <code className="qr-student-id">STU-2026-004</code>
-          <span className="qr-batch">Batch · 2028 commerce</span>
+          <span className="qr-batch">Batch · Grade 09</span>
         </div>
         <p className="qr-hint">Scan this code at the front desk to mark attendance.</p>
       </div>
@@ -86,22 +105,31 @@ export function StudentVerifiedScreen() {
       </div>
       <div className="tv-body">
         <div className="tv-profile">
-          <div className="tv-avatar">J</div>
+          <div className="tv-avatar">B</div>
           <div>
-            <div className="tv-name">Jhon</div>
+            <div className="tv-name">Bhargav</div>
             <div className="tv-id">STU-2026-004</div>
             <div className="tv-badges">
-              <span className="tv-pill-blue">2028 Commerce</span>
-              <span className="tv-pill-green">● Active</span>
+              <span className="tv-pill-blue">Grade 09</span>
+              <span className="tv-pill-slate">● Active</span>
             </div>
           </div>
         </div>
         <div className="tv-banner">Student verified successfully</div>
-        <div className="tv-modules">
+        <div className="tv-class-time">
+          <div className="tv-class-time-head">
+            <Calendar size={12} aria-hidden />
+            <span>Current class time</span>
+          </div>
+          <span className="tv-time-chip"><b>Science</b> · 14:00 – 19:30</span>
+        </div>
+        <div className="tv-modules is-stacked">
           <span className="tv-label">Registered modules</span>
           <div className="tv-mod-row">
-            <span className="tv-mod-active">English</span>
-            <span className="tv-mod">Maths</span>
+            <span className="tv-mod-active">Maths</span>
+            <span className="tv-mod">Physic</span>
+            <span className="tv-mod">English</span>
+            <span className="tv-mod">Science</span>
           </div>
         </div>
         <div className="tv-fees-head">
@@ -113,34 +141,45 @@ export function StudentVerifiedScreen() {
         </div>
         <div className="tv-month-card">
           <div className="tv-month-top">
-            <div className="tv-month-title"><Clock size={13} aria-hidden /><div><b>November 2026</b><small>Previous Month</small></div></div>
-            <span className="tv-pill-green" style={{display:"inline-flex",alignItems:"center",gap:3}}><CheckCircle2 size={11} aria-hidden /> Paid</span>
+            <div className="tv-month-title">
+              <span className="tv-month-ico" aria-hidden><Calendar size={13} /></span>
+              <div><b>December 2026</b><small>Current Month</small></div>
+            </div>
+            <span className="tv-pending-pill"><AlertTriangle size={11} aria-hidden /> Partial</span>
           </div>
           <div className="tv-amounts">
-            <div><small>Total monthly fees</small><b>LKR 55,000</b></div>
-            <div><small>Paid</small><b className="text-green">LKR 55,000</b></div>
-            <div><small>Pending</small><b className="text-green">LKR 0</b></div>
+            <div><small>Total monthly fees</small><b>LKR 155,000</b></div>
+            <div><small>Paid</small><b className="text-green">LKR 77,500</b></div>
+            <div><small>Pending</small><b className="text-orange">LKR 77,500</b></div>
           </div>
-        </div>
-        <div className="tv-month-card is-amber">
-          <div className="tv-month-top">
-            <div className="tv-month-title"><Calendar size={13} aria-hidden /><div><b>December 2026</b><small>Current Month</small></div></div>
-            <span className="tv-pending-pill"><AlertTriangle size={11} aria-hidden /> Pending</span>
-          </div>
-          <div className="tv-amounts">
-            <div><small>Total monthly fees</small><b>LKR 55,000</b></div>
-            <div><small>Paid</small><b className="text-green">LKR 27,500</b></div>
-            <div><small>Pending</small><b className="text-orange">LKR 27,500</b></div>
+          <div className="tv-progress-wrap">
+            <div className="tv-progress-labels">
+              <span>Payment progress</span>
+              <b>50% paid</b>
+            </div>
+            <div className="tv-progress-track"><span style={{ width: "50%" }} /></div>
           </div>
         </div>
         <div className="tv-total-bar">
-          <div><Wallet size={14} aria-hidden /><div><b>TOTAL OUTSTANDING BALANCE</b><small>LKR 0 (prev) + LKR 27,500 (curr)</small></div></div>
-          <strong>LKR 27,500</strong>
+          <div>
+            <span className="tv-total-ico" aria-hidden><Wallet size={13} /></span>
+            <div><b>TOTAL OUTSTANDING BALANCE</b><small>Dec 2026 pending balance</small></div>
+          </div>
+          <strong>LKR 77,500</strong>
         </div>
         <div className="tv-actions" aria-hidden="true">
-          <span className="tv-select">English (ENG-001)</span>
+          <span className="tv-select"><span>Maths (MAT-001)</span><ChevronDown size={13} /></span>
           <span className="tv-btn-primary"><UserCheck size={13} /> Mark Present</span>
           <span className="tv-btn-ghost"><CreditCard size={13} /> Pay</span>
+        </div>
+        <div className="tv-footer-row" aria-hidden="true">
+          <div className="tv-change-pills">
+            <span>Change:</span>
+            <span className="tv-mini-pill">Late</span>
+            <span className="tv-mini-pill">Excused</span>
+            <span className="tv-mini-pill">Absent</span>
+          </div>
+          <span className="tv-scan-next">Scan Next →</span>
         </div>
       </div>
     </motion.div>
@@ -184,9 +223,9 @@ export function AttendanceRecordsScreen() {
               transition={{ duration: 0.35, delay: 0.12 }}
             >
               <td>Dec 8, 2026</td>
-              <td><b>Jhon</b><small>STU-2026-004</small></td>
-              <td>2028 commerce</td>
-              <td><span className="tv-pill-blue">English</span></td>
+              <td><b>Bhargav</b><small>STU-2026-004</small></td>
+              <td>Grade 09</td>
+              <td><span className="tv-pill-blue">Maths</span></td>
               <td><span className="tr-qr-pill"><ScanLine size={11} aria-hidden /> Qr</span></td>
               <td><span className="tr-present-pill">● Present</span></td>
               <td><Trash2 size={13} aria-hidden className="tr-trash" /></td>

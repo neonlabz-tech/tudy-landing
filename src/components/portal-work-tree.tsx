@@ -168,12 +168,7 @@ export function PortalWorkTree() {
     <section className="section wt-section" aria-labelledby="wt-heading">
       <div className="shell">
         <div className="wt-header">
-          <p className="eyebrow"><span />INTERACTIVE PRODUCT DEMO</p>
           <h2 id="wt-heading">How Tudy connects your institute</h2>
-          <p>
-            See how administrators, teachers, and students work together, from enrolment and attendance to learning
-            materials and payments.
-          </p>
 
           <div className="wt-toggle" role="tablist" aria-label="Tudy portal">
             {tabs.map((tab, idx) => {
@@ -245,7 +240,9 @@ export function PortalWorkTree() {
           <div className="wt-col-hub">
             <div ref={hubRef} className="wt-center-hub">
               <div className="wt-hub-brand">
-                <Image src="/icon.svg" alt="" width={34} height={34} />
+                <span className="wt-hub-logo-pill">
+                  <Image src="/images/tudy-logo.png" alt="Tudy" width={1024} height={583} className="wt-hub-logo" />
+                </span>
                 <div>
                   <strong>Tudy Workspace</strong>
                   <span className="wt-hub-live"><i aria-hidden="true" /> Connected</span>

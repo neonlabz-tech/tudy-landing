@@ -25,6 +25,6 @@ export function PortalCards() {
   const portalIcons = [Layers3,UserRound,GraduationCap];
   return <div className="portal-grid">{portals.map(({title,items}, index) => {
     const Icon = portalIcons[index];
-    return <Reveal key={title} delay={index * 0.06}><article className="feature-card"><div className="tile-icon"><Icon size={23} aria-hidden /></div><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article></Reveal>;
+    return <Reveal key={title} delay={index * 0.08}><article className="feature-card role-card"><div className="tile-icon"><Icon size={23} aria-hidden /></div><h3>{title}</h3><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></article></Reveal>;
   })}</div>;
 }

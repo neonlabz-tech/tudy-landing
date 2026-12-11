@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { BarChart3, Bell, CalendarDays, GraduationCap, Layers3, QrCode, Users, UserRound, WalletCards } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { BarChart3, Bell, CalendarDays, ChevronDown, GraduationCap, Layers3, QrCode, Users, UserRound, WalletCards } from "lucide-react";
 import { features } from "@/content/content";
 
 const icons = {
@@ -29,10 +29,13 @@ const categories = [
 
 export function FeaturesBrowser() {
   const [active, setActive] = useState<(typeof categories)[number]["id"]>("all");
+  const [expanded, setExpanded] = useState(false);
   const current = categories.find((c) => c.id === active);
   const items = active === "all" || !current || !("slugs" in current)
     ? features
     : features.filter((f) => (current.slugs as readonly string[]).includes(f.slug));
+  const hasMore = items.length > 4;
+  const visibleItems = expanded || !hasMore ? items : items.slice(0, 4);
 
   return (
     <>
@@ -43,32 +46,63 @@ export function FeaturesBrowser() {
             type="button"
             className="filter-pill"
             aria-pressed={active === cat.id}
-            onClick={() => setActive(cat.id)}
+            onClick={() => {
+              setActive(cat.id);
+              setExpanded(false);
+            }}
           >
             {cat.label}
           </button>
         ))}
       </div>
-      <div className="feature-grid">
-        {items.map(({ slug, name, description }) => {
-          const Icon = icons[slug as keyof typeof icons] || Layers3;
-          return (
-            <motion.article
-              layout
-              key={slug}
-              className="feature-card"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <div className="tile-icon"><Icon size={23} aria-hidden /></div>
-              <h3><Link href={"/features/" + slug}>{name}</Link></h3>
-              <p>{description}</p>
-              <span className="feature-bento-meta">Explore module →</span>
-            </motion.article>
-          );
-        })}
-      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active}
+          className="feature-grid features-glass-grid"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.16 }}
+        >
+          {visibleItems.map(({ slug, name, description }) => {
+            const Icon = icons[slug as keyof typeof icons] || Layers3;
+            return (
+              <motion.article
+                key={slug}
+                className="feature-card features-glass-card"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="tile-icon"><Icon size={23} aria-hidden /></div>
+                <h3><Link href={"/features/" + slug}>{name}</Link></h3>
+                <p>{description}</p>
+              </motion.article>
+            );
+          })}
+        </motion.div>
+      </AnimatePresence>
+      {hasMore && (
+        <div className="features-expand-wrap">
+          <button
+            type="button"
+            className="features-expand-btn"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            <span>
+              {expanded
+                ? "Show less"
+                : `Show all ${items.length} modules (+${items.length - 4} more)`}
+            </span>
+            <ChevronDown
+              size={17}
+              aria-hidden
+              className={expanded ? "features-expand-icon is-open" : "features-expand-icon"}
+            />
+          </button>
+        </div>
+      )}
     </>
   );
 }

@@ -14,10 +14,9 @@ export function metadata(title: string, description: string, path: string, index
 }
 export function publicPages(): {path:string;lastModified?:string}[] {
   return [
-    ...["/", "/features", "/solutions", "/pricing", "/how-it-works", "/about", "/contact", "/book-demo", "/faq"].map((path) => ({ path })),
+    ...["/", "/features", "/pricing", "/how-it-works", "/about", "/contact", "/book-demo"].map((path) => ({ path })),
     ...features.map(({slug}) => ({ path: "/features/" + slug })),
-    ...solutions.map(({slug}) => ({ path: "/solutions/" + slug })),
-    ...(["blog", "guides"] as const).flatMap((kind) => {
+    ...(["blog"] as const).flatMap((kind) => {
       const published = publishedResources(kind);
       return published.length ? [{path:"/" + kind}, ...published.map(({slug,updated,published}) => ({path:"/" + kind + "/" + slug,lastModified:updated || published}))] : [];
     }),

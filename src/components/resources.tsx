@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro, Schema } from "@/components/layout";
@@ -15,7 +14,14 @@ export function resourceIndexMetadata(kind:Kind){
 export function ResourceIndex({kind}: {kind:Kind}){
   const entries=publishedResources(kind);
   return <><PageIntro title={names[kind]} description={summaries[kind]} path={"/" + kind}/><section className="shell section content">
-    {entries.length ? <><h2>Latest {kind === "guides" ? "guides" : "articles"}</h2>{entries.map(({slug,title,summary})=><article key={slug}><h3><Link className="text-link" href={"/" + kind + "/" + slug}>{title}</Link></h3><p>{summary}</p></article>)}</> : <><h2>Browse tuition workflows</h2><p>Explore practical steps for keeping class records, tuition payments and attendance organised.</p><div className="button-row"><Link className="button secondary" href="/features">Explore features</Link><Link className="button secondary" href="/faq">Read FAQs</Link></div></>}
+    {entries.length ? <><h2>Latest {kind === "guides" ? "guides" : "articles"}</h2>{entries.map(({slug,title,summary})=><article key={slug}><h3><Link className="text-link" href={"/" + kind + "/" + slug}>{title}</Link></h3><p>{summary}</p></article>)}</> : <>
+      <h2>Start with a task</h2><p>These walkthroughs explain the steps your staff can take in Tudy.</p>
+      <ul className="inner-resource-list">
+        <li><Link className="text-link" href="/how-it-works#workspace-flow">Set up the workspace</Link><p>See how institute records, teacher accounts and student enrolments connect.</p></li>
+        <li><Link className="text-link" href="/features/qr-attendance">Record attendance</Link><p>Follow a QR card from student registration through class check-in.</p></li>
+        <li><Link className="text-link" href="/features/fee-management">Review tuition fees</Link><p>Find the applicable fee period, record payment and check the balance.</p></li>
+      </ul>
+    </>}
   </section></>;
 }
 export function resourceParams(kind:Kind){return publishedResources(kind).map(({slug})=>({slug}));}
@@ -36,7 +42,6 @@ export function ResourcePage({kind,slug}: {kind:Kind;slug:string}){
   return <><ReadingProgress /><PageIntro title={resource.title} description={resource.summary} path={path} parent={{href:"/" + kind,label:names[kind]}}/>
     <Reveal><article className="shell section content"><p>{resource.author} · <time dateTime={resource.published}>{resource.published}</time> · {readingMinutes(resource)} min read</p>
       {resource.updated && <p>Updated <time dateTime={resource.updated}>{resource.updated}</time></p>}<p>{resource.categories.join(" · ")}</p>
-      {resource.image && <Image {...resource.image} alt={resource.image.alt} sizes="(max-width: 840px) 94vw, 800px"/>}
       <nav aria-label="Contents"><h2>Contents</h2><ol>{resource.sections.map(({heading},index)=><li key={heading}><a className="text-link" href={"#section-" + (index + 1)}>{heading}</a></li>)}</ol></nav>
       {resource.sections.map(({heading,paragraphs},index)=><section key={heading}><h2 id={"section-" + (index + 1)}>{heading}</h2>{paragraphs.map((paragraph)=><p key={paragraph}>{paragraph}</p>)}</section>)}
       {related.length > 0 && <section><h2>Related reading</h2><ul>{related.map(({slug,title})=><li key={slug}><Link className="text-link" href={"/" + kind + "/" + slug}>{title}</Link></li>)}</ul></section>}

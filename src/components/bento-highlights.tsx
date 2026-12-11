@@ -17,7 +17,6 @@ import {
   Wallet,
   WalletCards,
 } from "lucide-react";
-import { plans } from "@/config/pricing";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -57,7 +56,6 @@ export function BentoHighlights() {
           >
             <div className="bento-top">
               <div className="tile-icon"><QrCode size={22} aria-hidden /></div>
-              <span className="bento-plan">From {plans[1].name}</span>
             </div>
             <h3><Link href="/features/qr-attendance">Check in students with QR cards</Link></h3>
             <p>Generate a student QR card, scan it at class and review attendance for the relevant batch.</p>
@@ -98,7 +96,7 @@ export function BentoHighlights() {
                           />
                         </div>
                         <div style={{ flex: 1 }}>
-                          <b>Jhon · STU-2026-004</b>
+                          <b>Bhargav · STU-2026-004</b>
                           <small>Reading student QR card…</small>
                         </div>
                       </motion.div>
@@ -114,9 +112,9 @@ export function BentoHighlights() {
                         transition={{ duration: 0.16 }}
                       >
                         <div>
-                          <b>Jhon · Verified ✓</b>
+                          <b>Bhargav · Verified ✓</b>
                           <small className="bw-verified-meta">
-                            2028 Commerce · <span className="bw-paid-badge">Dec Paid 100%</span>
+                            Grade 09 · <span className="bw-paid-badge">Dec Paid 100%</span>
                           </small>
                         </div>
                         <motion.span
@@ -149,7 +147,7 @@ export function BentoHighlights() {
                         <span className="bw-popup-ico"><CheckCircle2 size={17} /></span>
                         <div>
                           <b>Marked Present!</b>
-                          <small>Jhon · STU-2026-004 · English</small>
+                          <small>Bhargav · STU-2026-004 · English</small>
                         </div>
                       </motion.div>
                     )}
@@ -165,7 +163,7 @@ export function BentoHighlights() {
                       >
                         <div className="bw-mt-head"><span>STUDENT</span><span>SOURCE</span><span>STATUS</span></div>
                         <div className="bw-mt-row">
-                          <span><b>Jhon</b><small>STU-2026-004</small></span>
+                          <span><b>Bhargav</b><small>STU-2026-004</small></span>
                           <span className="bw-qr"><ScanLine size={10} /> Qr</span>
                           <span className="bw-present">● Present</span>
                         </div>
@@ -174,7 +172,7 @@ export function BentoHighlights() {
                   </AnimatePresence>
                 </div>
                 <div className="bw-foot">
-                  <span>{qrStep === 3 ? "Attendance records updated ✓" : "2028 Commerce · 06:00 PM"}</span>
+                  <span>{qrStep === 3 ? "Attendance records updated ✓" : "Grade 09 · 14:00 – 19:30"}</span>
                   <span className="bw-dots-mini">
                     {[0, 1, 2, 3].map((d) => (
                       <i key={d} className={qrStep === d ? "is-on" : undefined} onClick={(e) => { e.preventDefault(); setQrStep(d); }} />
@@ -195,7 +193,6 @@ export function BentoHighlights() {
           >
             <div className="bento-top">
               <div className="tile-icon"><WalletCards size={22} aria-hidden /></div>
-              <span className="bento-plan">From {plans[0].name}</span>
             </div>
             <h3><Link href="/features/fee-management">See what&apos;s paid and what&apos;s outstanding</Link></h3>
             <p>Record tuition payments, check balances by student and find past payments and PDF receipts in one place.</p>
@@ -223,7 +220,7 @@ export function BentoHighlights() {
                       >
                         <div>
                           <b>Pending: <span className="text-orange">LKR 5,000</span></b>
-                          <small>Jhon · December 2026</small>
+                          <small>Bhargav · December 2026</small>
                         </div>
                         <motion.span
                           className="bw-mark-btn"
@@ -321,7 +318,6 @@ export function BentoHighlights() {
           >
             <div className="bento-top">
               <div className="tile-icon"><Wallet size={22} aria-hidden /></div>
-              <span className="bento-plan">{plans[1].name} &amp; {plans[2].name}</span>
             </div>
             <h3><Link href="/features/financial-management">Review institute finances alongside tuition fees</Link></h3>
             <p>Review recorded income, expenses and teacher payments from the administrator&apos;s finance area.</p>

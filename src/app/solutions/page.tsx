@@ -5,7 +5,7 @@ import { solutions } from "@/content/content";
 import { metadata as pageMetadata } from "@/lib/seo";
 const title="Tuition software for different class sizes";
 const description="Find out how independent tutors, tuition institutes and education centres can use the platform in day-to-day operations.";
-export const metadata=pageMetadata(title,description,"/solutions");
+export const metadata=pageMetadata(title,description,"/solutions",false);
 export default function Solutions(){
-  return <><PageIntro title={title} description={description} path="/solutions"/><section className="shell section"><h2 className="section-head">Find your setup</h2><div className="feature-grid">{solutions.map(({slug,name,description}, i)=><Reveal key={slug} delay={i * 0.06}><article className="feature-card"><h3><Link href={"/solutions/" + slug}>{name}</Link></h3><p>{description}</p><span className="feature-bento-meta">View setup →</span></article></Reveal>)}</div></section><DemoBand/></>;
+  return <><PageIntro title={title} description={description} path="/solutions"/><section className="shell section"><h2 className="section-head">Find your setup</h2><div className="inner-showcase-grid">{solutions.map(({slug,name,description,example}, i)=><Reveal key={slug} delay={i * 0.06}><article className="inner-showcase-card"><h3>{name}</h3><p>{description}</p><p>{example}</p><Link className="text-link" href={"/solutions/" + slug}>View this setup</Link></article></Reveal>)}</div></section><DemoBand/></>;
 }

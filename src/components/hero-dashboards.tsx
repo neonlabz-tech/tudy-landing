@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Bell,
   BookOpen,
@@ -27,7 +28,7 @@ export function AdminPortalDashboard() {
     <div className="tp-window tp-admin" aria-hidden="true">
       <aside className="tp-sidebar">
         <div className="tp-brand-row">
-          <span className="tp-logo-orb">≈</span>
+          <span className="tp-logo-pill"><Image src="/images/tudy-logo.png" alt="" width={1024} height={583} /></span>
           <span className="tp-portal-badge">Admin Portal</span>
         </div>
         <div className="tp-nav-group">
@@ -146,7 +147,7 @@ export function TeacherPortalDashboard() {
     <div className="tp-window tp-teacher" aria-hidden="true">
       <aside className="tp-sidebar">
         <div className="tp-brand-row">
-          <span className="tp-logo-orb">≈</span>
+          <span className="tp-logo-pill"><Image src="/images/tudy-logo.png" alt="" width={1024} height={583} /></span>
           <span className="tp-portal-badge">Teacher Portal</span>
         </div>
         <div className="tp-nav-group">
@@ -260,7 +261,7 @@ export function StudentPortalDashboard() {
     <div className="tp-window tp-student" aria-hidden="true">
       <aside className="tp-sidebar">
         <div className="tp-brand-row">
-          <span className="tp-logo-orb">≈</span>
+          <span className="tp-logo-pill"><Image src="/images/tudy-logo.png" alt="" width={1024} height={583} /></span>
           <span className="tp-portal-badge">Student Portal</span>
         </div>
         <div className="tp-nav-group">
@@ -284,7 +285,7 @@ export function StudentPortalDashboard() {
           <div className="tp-nav-item"><Settings size={10} /> Settings</div>
           <div className="tp-user-chip">
             <span className="tp-avatar-sm">JH</span>
-            <div><b>Jhon</b><small>STU-2026-004</small></div>
+            <div><b>Bhargav</b><small>STU-2026-004</small></div>
           </div>
         </div>
       </aside>
@@ -295,14 +296,14 @@ export function StudentPortalDashboard() {
           <div className="tp-top-actions">
             <span className="tp-search"><Search size={9} /> Search modules, classes..</span>
             <span className="tp-icon-btn"><Bell size={10} /></span>
-            <span className="tp-user-pill"><i>JH</i> Jhon</span>
+            <span className="tp-user-pill"><i>BH</i> Bhargav</span>
           </div>
         </div>
 
         <div className="tp-hero-banner">
           <div className="tp-banner-copy">
-            <span className="tp-date-pill">2028 Commerce · Active</span>
-            <strong>Good morning, Jhon 👋</strong>
+            <span className="tp-date-pill">Grade 09 · Active</span>
+            <strong>Good morning, Bhargav 👋</strong>
             <small>2 enrolled modules · Next class today at 6:00 PM</small>
           </div>
           <div className="tp-banner-btns">
@@ -323,7 +324,7 @@ export function StudentPortalDashboard() {
           </div>
           <div className="tp-kpi">
             <div className="tp-kpi-top"><span className="tp-kpi-ico is-dark"><CalendarDays size={10} /></span></div>
-            <small>Next class</small><b>6:00 PM</b><span className="tp-kpi-sub">English · ENG-001</span>
+            <small>Next class</small><b>2:00 PM</b><span className="tp-kpi-sub">Maths · MAT-001</span>
           </div>
           <div className="tp-kpi">
             <div className="tp-kpi-top"><span className="tp-kpi-ico is-sky"><CreditCard size={10} /></span></div>
@@ -352,7 +353,7 @@ export function StudentPortalDashboard() {
             <div className="tp-panel-head"><b>Today&apos;s module</b><small>Active</small></div>
             <div className="tp-session-row">
               <span className="tp-date-box"><small>DEC</small><b>08</b></span>
-              <div><b>English · ENG-001</b><small>QR Attendance Ready · 06:00 PM</small></div>
+              <div><b>Maths · MAT-001</b><small>QR Attendance Ready · 14:00 – 19:30</small></div>
             </div>
           </div>
           <div className="tp-panel">
@@ -361,6 +362,62 @@ export function StudentPortalDashboard() {
               <span className="tp-date-box"><QrCode size={12} /></span>
               <div><b>STU-2026-004</b><small>Show at class entrance</small></div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+import { Menu, Moon } from "lucide-react";
+
+/** Exact code recreation of the Tudy Mobile Overview screenshot. */
+export function MobilePhoneDashboard() {
+  return (
+    <div className="tp-mobile-app" aria-hidden="true">
+      <div className="tpm-topbar">
+        <div className="tpm-left">
+          <span className="tpm-menu"><Menu size={11} /></span>
+          <b>Overview</b>
+        </div>
+        <div className="tpm-actions">
+          <span><Search size={10} /></span>
+          <span className="tpm-bell"><Bell size={10} /><i>1</i></span>
+          <span><Moon size={10} /></span>
+          <span className="tpm-sa">SA</span>
+        </div>
+      </div>
+
+      <div className="tpm-scroll-viewport">
+        <div className="tpm-scroll-track">
+          <div className="tpm-banner">
+            <span className="tpm-date">Wednesday, December 9</span>
+            <strong>Good afternoon, System 👋</strong>
+            <small>0 classes today · 3 attendance entries marked · 2 students with pending fees.</small>
+            <div className="tpm-btn-grid">
+              <span><UserPlus size={8} /> Add Student</span>
+              <span><ClipboardCheck size={8} /> Mark Attendance</span>
+              <span><CreditCard size={8} /> Record Payment</span>
+              <span><QrCode size={8} /> QR Scanner</span>
+            </div>
+          </div>
+
+          <div className="tpm-kpi">
+            <span className="tp-kpi-ico is-dark"><GraduationCap size={11} /></span>
+            <small>Total students</small>
+            <b>2</b>
+          </div>
+          <div className="tpm-kpi">
+            <span className="tp-kpi-ico is-sky"><UserCheck size={11} /></span>
+            <small>Active students</small>
+            <b>2</b>
+            <span className="tp-kpi-sub">100% of enrolment</span>
+          </div>
+          <div className="tpm-kpi">
+            <span className="tp-kpi-ico is-dark"><Users size={11} /></span>
+            <small>Total teachers</small>
+            <b>2</b>
+            <span className="tp-kpi-sub">2 currently active</span>
           </div>
         </div>
       </div>

@@ -3,9 +3,11 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { BarChart3, BookOpen, Check, Headphones, Users, Wallet } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Headphones, Layers3, Users, Wallet } from "lucide-react";
 import { annualDiscount, annualPrice, lkr, plans, recommendedPlan } from "@/config/pricing";
 import { track } from "@/lib/analytics";
+
+const comparePlans = plans.filter((p) => p.id !== "enterprise");
 
 const COMPARISON_GROUPS = [
   {
@@ -66,10 +68,11 @@ const COMPARISON_GROUPS = [
   },
 ] as const;
 
-export function Pricing({ approved, comparison = false, compact = false }: { approved: boolean; comparison?: boolean; compact?: boolean }) {
+export function Pricing({ approved: _approved, comparison = false, compact = false }: { approved: boolean; comparison?: boolean; compact?: boolean }) {
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   const annual = period === "annual";
   const pillId = useId();
+  const visiblePlans = compact ? plans.filter((p) => p.id !== "enterprise") : plans;
 
   return (
     <>
@@ -104,22 +107,10 @@ export function Pricing({ approved, comparison = false, compact = false }: { app
               ))}
             </fieldset>
           </div>
-          <div className="pricing-board-meta">
-            {!approved && (
-              <p className="price-note">
-                Proposed pricing in LKR. Confirm rates and package availability during your demo.
-              </p>
-            )}
-            <div className="pricing-meta-pills" aria-hidden="true">
-              <span><Check size={13} /> QR attendance</span>
-              <span><BarChart3 size={13} /> Fee tracking</span>
-              <span><Users size={13} /> Three portals</span>
-            </div>
-          </div>
         </div>
 
-        <div className="pricing-grid">
-          {plans.map((plan, index) => {
+        <div className={compact ? "pricing-grid is-three" : "pricing-grid"}>
+          {visiblePlans.map((plan, index) => {
             const isRecommended = plan.id === recommendedPlan;
             return (
               <motion.article
@@ -210,6 +201,30 @@ export function Pricing({ approved, comparison = false, compact = false }: { app
             );
           })}
         </div>
+
+        {compact && (
+          <motion.div
+            className="pricing-board-foot"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="pricing-foot-copy">
+              <span className="pricing-foot-icon" aria-hidden="true">
+                <Layers3 size={18} />
+              </span>
+              <div>
+                <strong>Full feature breakdown &amp; Enterprise</strong>
+                <p>See every feature, portal permission, and custom institute option.</p>
+              </div>
+            </div>
+            <Link href="/pricing" className="pricing-compare-btn">
+              <span>Compare packages</span>
+              <ArrowRight size={16} className="pricing-compare-arrow" aria-hidden="true" />
+            </Link>
+          </motion.div>
+        )}
       </div>
 
       {comparison && (
@@ -225,7 +240,7 @@ export function Pricing({ approved, comparison = false, compact = false }: { app
               <thead>
                 <tr>
                   <th scope="col" className="compare-feature-col" />
-                  {plans.map((plan) => {
+                  {comparePlans.map((plan) => {
                     const isRecommended = plan.id === recommendedPlan;
                     return (
                       <th
@@ -236,9 +251,9 @@ export function Pricing({ approved, comparison = false, compact = false }: { app
                         <span className="compare-plan-name">{plan.name}</span>
                         <Link
                           className={"button small " + (isRecommended ? "primary" : "secondary")}
-                          href={(plan.id === "enterprise" ? "/contact" : "/book-demo") + "?plan=" + plan.id}
+                          href={"/book-demo?plan=" + plan.id}
                         >
-                          {plan.id === "enterprise" ? "Contact sales" : "Choose " + plan.name}
+                          {"Choose " + plan.name}
                         </Link>
                       </th>
                     );
@@ -277,7 +292,7 @@ function FragmentGroup({
   return (
     <>
       <tr className="compare-group-row">
-        <th scope="colgroup" colSpan={plans.length + 1}>
+        <th scope="colgroup" colSpan={comparePlans.length + 1}>
           <span className="compare-group-title">
             <Icon size={16} aria-hidden />
             {title}
@@ -287,7 +302,7 @@ function FragmentGroup({
       {rows.map((row) => (
         <tr key={row.label}>
           <th scope="row">{row.label}</th>
-          {plans.map((plan, colIdx) => {
+          {comparePlans.map((plan, colIdx) => {
             const isHighlighted = plan.id === recommendedPlan;
             if ("values" in row) {
               return (

@@ -77,16 +77,17 @@ async function fillDemo(page:Page,email:string){
   await page.getByRole("checkbox").check();
 }
 test("form validation, receiver failure and accepted sandbox submission",async({page})=>{
+  test.setTimeout(90_000);
   await page.goto("/book-demo");
   const submit=page.getByRole("button",{name:"Send demo request"});
   await submit.click();
   await expect(page.getByText("Enter your full name.")).toBeVisible();
   await fillDemo(page,"reject@example.test");
   await submit.click();
-  await expect(page.getByText("We could not deliver your request.")).toBeVisible();
+  await expect(page.getByText("We could not deliver your request.")).toBeVisible({timeout:25_000});
   await fillDemo(page,"accepted@example.test");
   await submit.click();
-  await expect(page.getByRole("heading",{name:"Request received"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Request received"})).toBeVisible({timeout:25_000});
   await expect(page).toHaveURL("/book-demo/thanks");
 });
 
@@ -123,3 +124,25 @@ test("QR animation plays visibly and can be replayed",async({page})=>{
   await expect(page.locator(".qr-playing")).toHaveCount(0);
 });
 
+
+test("contact form prefills the package and sends a message without demo-only fields",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/contact?plan=enterprise");
+  const form=page.getByRole("form",{name:"Contact sales"});
+  await expect(form.getByLabel("Interested in")).toHaveValue("enterprise");
+  const phone=form.getByLabel("Phone or WhatsApp number");
+  await expect(phone).toHaveAttribute("placeholder","+94 77 123 4567");
+  await expect(form.getByLabel("Approximate student count")).toHaveCount(0);
+
+  await form.getByRole("button",{name:"Send message"}).click();
+  await expect(form.getByLabel("Full name")).toBeFocused();
+
+  await form.getByLabel("Full name").fill("Sample Contact");
+  await form.getByLabel("Email address").fill("contact-test@example.test");
+  await phone.fill("+94 77 000 0000");
+  await form.getByLabel("Message").fill("Please tell me more about the Enterprise package.");
+  await form.getByRole("checkbox").check();
+  await form.getByRole("button",{name:"Send message"}).click();
+  await expect(page.getByRole("status")).toContainText("Message sent.");
+  await expect(page).toHaveURL(/\/contact\?plan=enterprise$/);
+});

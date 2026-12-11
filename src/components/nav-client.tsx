@@ -14,7 +14,11 @@ export function StickyHeader({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return <header className={"site-header" + (scrolled ? " is-scrolled" : "")}>{children}</header>;
+  return (
+    <header className={"site-header" + (scrolled ? " is-scrolled" : "")}>
+      {children}
+    </header>
+  );
 }
 
 export function NavLinks({ links }: { links: readonly [string, string][] }) {

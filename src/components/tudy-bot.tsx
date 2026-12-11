@@ -114,8 +114,8 @@ function findBotReply(rawInput: string): { text: string; link?: { label: string;
   }
 
   return {
-    text: "I didn't find an exact match for that. Try one of the main questions below, or check our full FAQ page.",
-    link: { label: "Open all FAQs", href: "/faq" },
+    text: "I didn't find an exact match for that. Try one of the main questions below, or reach out to our team.",
+    link: { label: "Contact us", href: "/contact" },
   };
 }
 
@@ -195,6 +195,8 @@ function TudyBotMascot({
 
 export function TudyBot() {
   const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -206,6 +208,43 @@ export function TudyBot() {
   ]);
 
   const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const root = rootRef.current;
+    if (!video || !root || open) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    function syncPosition() {
+      if (!video || !root) return;
+      const time = video.currentTime;
+      const progress = Math.max(0, Math.min(time / 1.2, 1, (4.45 - time) / 1.2));
+      root.style.setProperty("--tudy-walk-progress", String(progress));
+      root.dataset.greeting = time >= 1.2 && time < 3 ? "hi" : "ask";
+      frame = window.requestAnimationFrame(syncPosition);
+    }
+
+    function updatePlayback() {
+      if (!video || !root) return;
+      window.cancelAnimationFrame(frame);
+      if (reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+      void video.play().catch(() => undefined);
+      frame = window.requestAnimationFrame(syncPosition);
+    }
+
+    updatePlayback();
+    reducedMotion.addEventListener("change", updatePlayback);
+    return () => {
+      reducedMotion.removeEventListener("change", updatePlayback);
+      window.cancelAnimationFrame(frame);
+      video.pause();
+    };
+  }, [open]);
 
   useEffect(() => {
     if (open && listRef.current) {
@@ -233,13 +272,13 @@ export function TudyBot() {
   };
 
   return (
-    <div className="tudy-bot-root">
+    <div ref={rootRef} className="tudy-bot-root tudy-video-launcher">
       {open && (
         <section className="tudy-bot-panel" aria-label="Tudy Q&A assistant">
           <header className="tudy-bot-head">
             <div className="tudy-bot-title">
               <div className="tudy-bot-avatar">
-                <TudyBotMascot size={34} animated thinking={thinking} />
+                <TudyBotMascot size={34} />
               </div>
               <div>
                 <strong>Tudy Assistant</strong>
@@ -301,7 +340,10 @@ export function TudyBot() {
       <button
         type="button"
         className="tudy-bot-standing"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (!open) videoRef.current?.pause();
+          setOpen((value) => !value);
+        }}
         aria-expanded={open}
         aria-label={open ? "Close Tudy Bot" : "Ask Tudy Bot"}
       >
@@ -311,10 +353,16 @@ export function TudyBot() {
             <span className="tudy-bot-invitation">Ask me</span>
           </span>
         )}
-        <picture className="tudy-bot-motion">
-          <source media="(prefers-reduced-motion: reduce)" srcSet="/tudy-hi-still.webp" />
-          <Image src="/tudy-hi-loop.webp" alt="" width={64} height={80} unoptimized />
-        </picture>
+        <span className="tudy-bot-visual" aria-hidden="true">
+          <Image src="/tudy-standing.webp" alt="" width={64} height={80} unoptimized />
+          <video ref={videoRef} muted playsInline loop preload="none" width={64} height={80}
+            onPlaying={(event) => { event.currentTarget.dataset.playing = "true"; }}
+            onPause={(event) => { delete event.currentTarget.dataset.playing; }}
+            onError={(event) => { delete event.currentTarget.dataset.playing; }}
+          >
+            <source src="/tudy-walk-loop.webm" type="video/webm" />
+          </video>
+        </span>
       </button>
     </div>
   );

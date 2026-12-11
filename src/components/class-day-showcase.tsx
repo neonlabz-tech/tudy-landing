@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AttendanceRecordsScreen,
   ScannerIdleScreen,
@@ -46,79 +47,120 @@ const steps = [
 ] as const;
 
 export function ClassDayShowcase() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
+  const stageRef = useRef<HTMLDivElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (latest <= 0.02 || latest >= 0.98) return;
-    const next = Math.min(steps.length - 1, Math.floor(latest * steps.length));
-    setActive((prev) => (prev !== next ? next : prev));
-  });
+  useEffect(() => {
+    const id = window.setInterval(() => setActive((s) => (s + 1) % steps.length), 3200);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const screen = screenRef.current;
+    if (!stage || !screen) return;
+
+    function fitScreen() {
+      if (!stage || !screen || !screen.offsetHeight) return;
+      const scale = Math.min(1, stage.clientHeight / screen.offsetHeight);
+      screen.style.setProperty("--classday-screen-scale", String(scale));
+    }
+
+    const observer = new ResizeObserver(fitScreen);
+    observer.observe(stage);
+    observer.observe(screen);
+    fitScreen();
+    return () => observer.disconnect();
+  }, []);
 
   const current = steps[active];
   const ActiveScreen = current.Screen;
 
+  // Order slots so the active step sits in the center spotlight and items rotate bottom-to-top
+  const orderedSlots = [-1, 0, 1, 2].map((offset) => {
+    const stepIndex = (active + offset + steps.length) % steps.length;
+    return { step: steps[stepIndex], stepIndex, offset };
+  });
+
   return (
-    <section ref={sectionRef} className="walkthrough-sticky-wrap" id="class-day" aria-labelledby="class-day-heading">
-      <div className="walkthrough-sticky">
-        <div className="shell bill9-grid">
-          <div className="bill9-left">
-            <p className="eyebrow" style={{ color: "#a5a0ff" }}><span />CLASS DAY WORKFLOW</p>
-            <h2 id="class-day-heading">Follow one student through a class day</h2>
+    <section className="walkthrough-sticky-wrap classday-auto-wrap" id="class-day" aria-labelledby="class-day-heading">
+      <div className="shell classday-3col">
+        {/* Left: Copy & CTA */}
+        <div className="bill9-left">
+          <p className="eyebrow" style={{ color: "#93c5fd" }}><span />CLASS DAY WORKFLOW</p>
+          <h2 id="class-day-heading">Follow one student through a class day</h2>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                className="bill9-step-copy"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25 }}
-              >
-                <h3>{current.heading}</h3>
-                <p>{current.description}</p>
-              </motion.div>
-            </AnimatePresence>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              className="bill9-step-copy"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+            >
+              <h3>{current.heading}</h3>
+              <p>{current.description}</p>
+            </motion.div>
+          </AnimatePresence>
 
-            <div className="bill9-actions">
-              <Link className="button primary small" href="/features/qr-attendance">Explore QR attendance</Link>
-            </div>
-
-            <fieldset className="bill9-progress-bar">
-              <legend className="sr-only">Class day workflow</legend>
-              {steps.map(({ id, tab }, index) => {
-                const isActive = active === index;
-                const isDone = index < active;
-                return (
-                  <label key={id} className={"bill9-tab" + (isActive ? " is-active" : isDone ? " is-done" : "")}>
-                    <input
-                      className="sr-only"
-                      type="radio"
-                      name="Class day workflow"
-                      checked={isActive}
-                      onChange={() => setActive(index)}
-                    />
-                    <span className="bill9-tab-label">{tab}</span>
-                    <span className="bill9-tab-track" aria-hidden="true">
-                      <span className="bill9-tab-fill" />
-                    </span>
-                  </label>
-                );
-              })}
-            </fieldset>
+          <div className="bill9-actions">
+            <Link className="button primary small" href="/features/qr-attendance">Explore QR attendance</Link>
           </div>
+          <Image
+            className="classday-qr-mascot"
+            src="/images/tudy-qr-mascot.webp"
+            alt=""
+            width={600}
+            height={647}
+            sizes="(max-width: 880px) 155px, 260px"
+          />
+        </div>
 
-          <div className="bill9-right">
-            <span className="bill9-watermark" aria-hidden="true">{current.watermark}</span>
+        {/* Center: Live Code-Recreated Screen */}
+        <div className="bill9-right" ref={stageRef}>
+          <span className="bill9-watermark" aria-hidden="true">{current.watermark}</span>
+          <div className="classday-screen-fit" ref={screenRef}>
             <AnimatePresence mode="wait">
               <ActiveScreen key={current.id} />
             </AnimatePresence>
           </div>
         </div>
+
+        {/* Right: Bottom-to-Top Auto-Scrolling Step Wheel (Active Clear, Others Blurred) */}
+        <fieldset className="cd-wheel" aria-label="Class day workflow">
+          <legend className="sr-only">Class day workflow</legend>
+          <div className="cd-wheel-track">
+            {orderedSlots.map(({ step, stepIndex, offset }) => {
+              const isClear = offset === 0;
+              return (
+                <motion.label
+                  key={step.id}
+                  layout
+                  initial={{ opacity: 0, y: 26 }}
+                  animate={{
+                    opacity: isClear ? 1 : 0.4,
+                    y: 0,
+                    scale: isClear ? 1.04 : 0.94,
+                  }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className={"cd-wheel-item" + (isClear ? " is-clear" : " is-blurred")}
+                >
+                  <input
+                    className="sr-only"
+                    type="radio"
+                    name="Class day workflow"
+                    checked={active === stepIndex}
+                    onChange={() => setActive(stepIndex)}
+                  />
+                  <span className="cd-wheel-dot" aria-hidden="true" />
+                  <span className="cd-wheel-label">{step.tab}</span>
+                </motion.label>
+              );
+            })}
+          </div>
+        </fieldset>
       </div>
     </section>
   );

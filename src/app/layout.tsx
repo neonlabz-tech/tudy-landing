@@ -10,6 +10,7 @@ import "./globals.css";
 
 const jakarta = localFont({src:"../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",weight:"200 800",display:"swap",variable:"--font-jakarta"});
 const dmSans = localFont({src:"../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",weight:"100 1000",display:"swap",variable:"--font-dm"});
+const oswald = localFont({src:"../../node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2",weight:"200 700",display:"swap",variable:"--font-oswald"});
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {default:site.name,template:"%s | " + site.name},
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   verification: {google:site.googleVerification,other:site.bingVerification ? {"msvalidate.01":site.bingVerification} : undefined},
 };
 export default function RootLayout({children}: {children:React.ReactNode}) {
-  return <html lang="en-LK" className={jakarta.variable + " " + dmSans.variable}><body>
+  return <html lang="en-LK" className={jakarta.variable + " " + dmSans.variable + " " + oswald.variable}><body>
     <MotionProvider>
       <a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/><TudyBot/>
     </MotionProvider>

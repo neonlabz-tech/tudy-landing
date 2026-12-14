@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -19,9 +19,9 @@ import {
   FolderOpen,
   GraduationCap,
   Megaphone,
+  Maximize2,
+  X,
   MousePointer2,
-  Pause,
-  Play,
   Plus,
   RotateCcw,
   ScanLine,
@@ -301,7 +301,19 @@ function VideoCursor({ waypoints }: { waypoints: readonly CursorWaypoint[] }) {
   );
 }
 
+const media = "(max-width: 767px)";
+function subscribe(listener: () => void) {
+  const query = window.matchMedia(media);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
 export function FeaturesWorkflowFilm() {
+  const phone = useSyncExternalStore(subscribe, () => window.matchMedia(media).matches, () => null);
+  return <>{phone !== true && <DesktopFilm />}{phone !== false && <PhoneFilm />}</>;
+}
+
+function DesktopFilm() {
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -325,7 +337,6 @@ export function FeaturesWorkflowFilm() {
             className="wf-icon-btn"
             aria-label="Previous step"
             onClick={() => {
-              setPlaying(false);
               setIdx((s) => (s - 1 + scenes.length) % scenes.length);
             }}
           >
@@ -334,17 +345,8 @@ export function FeaturesWorkflowFilm() {
           <button
             type="button"
             className="wf-icon-btn"
-            aria-label={playing ? "Pause" : "Play"}
-            onClick={() => setPlaying((p) => !p)}
-          >
-            {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            className="wf-icon-btn"
             aria-label="Next step"
             onClick={() => {
-              setPlaying(false);
               setIdx((s) => (s + 1) % scenes.length);
             }}
           >
@@ -391,7 +393,16 @@ export function FeaturesWorkflowFilm() {
             transition={{ duration: 0.28, ease }}
           >
             <VideoCursor waypoints={current.cursor} />
+            <Scene idx={idx} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
+function Scene({idx}: {idx:number}) {
+  return <>
             {idx === 0 && (
               <div className="wfm-panel">
                 <div className="wfm-hero-banner">
@@ -806,9 +817,78 @@ export function FeaturesWorkflowFilm() {
                 </div>
               </div>
             )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </div>
-  );
+  </>;
+}
+
+const snapshots = [
+  ["Institute overview", "Students", "3", "Teachers", "2"],
+  ["Student registration", "Student", "Bhargav", "Student ID", "STU-2026-004"],
+  ["Teacher account", "Teacher", "Mathu", "Batch", "Grade 09"],
+  ["Module setup", "Maths", "MAT-001", "Monthly fee", "LKR 5,000"],
+  ["Schedule a class", "Friday", "6:00 PM", "Format", "Online"],
+  ["Front-desk scanner", "Camera", "Ready", "Check-in", "Scan QR card"],
+  ["Student QR card", "Bhargav", "Grade 09", "QR card", "Verified"],
+  ["Attendance register", "Bhargav", "Present", "Batch", "Grade 09"],
+  ["Teaching schedule", "Teacher", "Mathu", "Next class", "Friday, 4 PM"],
+  ["Learning materials", "Batch", "Grade 09", "Notes", "Algebra.pdf"],
+  ["Class notices", "Audience", "Grade 09", "Notice", "Exam results"],
+  ["Teacher payments", "Salary", "Recorded", "Receipt", "PDF ready"],
+  ["Student overview", "Modules", "2", "Balance", "LKR 10,000"],
+  ["My timetable", "Teacher", "Mathu", "Next class", "Friday, 4 PM"],
+];
+
+function subscribeMotion(listener: () => void) {
+  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+}
+
+function PhoneFilm() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const reduced = useSyncExternalStore(subscribeMotion, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => false);
+  const running = !reduced;
+  const scene = scenes[idx];
+  const [title, label, value, second, result] = snapshots[idx];
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => setIdx(i => (i+1)%scenes.length), open ? 7500 : 4600);
+    return () => window.clearInterval(timer);
+  }, [running,open]);
+
+  function move(delta:number) {
+    setIdx(i => (i + delta + scenes.length) % scenes.length);
+  }
+  const controls = <div className="fp-controls">
+    <button aria-label="Previous step" onClick={()=>move(-1)}><ChevronLeft /></button>
+    <button aria-label="Next step" onClick={()=>move(1)}><ChevronRight /></button>
+    <button aria-label="Restart" onClick={()=>setIdx(0)}><RotateCcw /></button>
+  </div>;
+  const status = <div className="fp-status"><span>{scene.portal}</span>{idx+1} / {scenes.length}</div>;
+  return <div className="feature-phone">
+    {status}
+    <button className="fp-preview" aria-label="Open fullscreen demonstration" onClick={()=>{
+      dialog.current?.showModal();
+      setOpen(true);
+    }}>
+      <span key={scene.id} className="fp-sample">
+        <strong>{title}</strong>
+        <span>{label}<b>{value}</b></span>
+        <span>{second}<b>{result}</b></span>
+      </span>
+      <span className="fp-expand"><Maximize2 size={17}/> View fullscreen demo</span>
+    </button>
+    {controls}
+    <dialog ref={dialog} aria-label="Tudy workflow demonstration" onClose={()=>setOpen(false)}>
+      <div className="fp-top">{status}<button aria-label="Close demonstration" onClick={()=>dialog.current?.close()}><X /></button></div>
+      {open && <>
+        <div className="fp-detail" key={idx}>
+          <h3>{title}</h3><p>{scene.action}</p>
+          <Scene idx={idx} />
+        </div>
+        {controls}
+      </>}
+    </dialog>
+  </div>;
 }

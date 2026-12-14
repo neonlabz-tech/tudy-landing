@@ -152,11 +152,24 @@ export function ContactExperienceClient({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease }}
       >
-        <h1>
-          {copy.headingLead}{" "}
-          <span className="contact-v2-accent">{copy.headingAccent}</span>
-        </h1>
-        <p>{copy.intro}</p>
+        <div className="contact-v2-intro-row">
+          <div>
+            <h1>
+              {copy.headingLead}{" "}
+              <span className="contact-v2-accent">{copy.headingAccent}</span>
+            </h1>
+            <p>{copy.intro}</p>
+          </div>
+          <div className="contact-v2-mobile-bot" aria-hidden="true">
+            <Image
+              src="/images/tudy-contact-bot.webp"
+              alt=""
+              width={640}
+              height={761}
+              sizes="64px"
+            />
+          </div>
+        </div>
       </motion.header>
 
       {/* Main 2-column grid */}
@@ -252,6 +265,26 @@ export function ContactExperienceClient({
               </nav>
             )}
           </motion.div>
+
+          <details className="contact-v2-mobile-steps">
+            <summary>
+              <span>{copy.stepsKicker}</span>
+              <span className="mp-plus" aria-hidden="true" />
+            </summary>
+            <ol className="contact-v2-steps">
+              {copy.steps.map(({ title, body, icon: Icon }) => (
+                <li key={title}>
+                  <span className="contact-v2-step-icon" aria-hidden="true">
+                    <Icon size={15} />
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </details>
 
           <motion.div
             className="contact-v2-steps-card"

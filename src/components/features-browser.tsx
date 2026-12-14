@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { BarChart3, Bell, CalendarDays, ChevronDown, GraduationCap, Layers3, QrCode, Users, UserRound, WalletCards } from "lucide-react";
@@ -30,6 +30,7 @@ const categories = [
 export function FeaturesBrowser() {
   const [active, setActive] = useState<(typeof categories)[number]["id"]>("all");
   const [expanded, setExpanded] = useState(false);
+  const [selected, setSelected] = useState("");
   const current = categories.find((c) => c.id === active);
   const items = active === "all" || !current || !("slugs" in current)
     ? features
@@ -46,14 +47,35 @@ export function FeaturesBrowser() {
             type="button"
             className="filter-pill"
             aria-pressed={active === cat.id}
-            onClick={() => {
+            onClick={(event) => {
+              if (window.matchMedia("(max-width: 880px)").matches) {
+                event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+              }
               setActive(cat.id);
               setExpanded(false);
+              setSelected("");
             }}
           >
             {cat.label}
           </button>
         ))}
+      </div>
+      <div className="feature-tiles">
+        {items.map(({slug,name,description}, i) => {
+          const Icon = icons[slug as keyof typeof icons] || Layers3;
+          const open = selected === slug;
+          return <Fragment key={slug}>
+            <button type="button" aria-expanded={open} aria-controls={"info-"+slug}
+              style={{gridRow: Math.floor(i / 2) * 2 + 1}}
+              onClick={() => setSelected(open ? "" : slug)}>
+              <Icon size={21} /><ChevronDown size={16} />{name}
+            </button>
+            <div id={"info-"+slug} hidden={!open} style={{gridRow: Math.floor(i / 2) * 2 + 2}}>
+              <p>{description}</p>
+              <Link href={"/features/"+slug}>Explore {name} →</Link>
+            </div>
+          </Fragment>;
+        })}
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

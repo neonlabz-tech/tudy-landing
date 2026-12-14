@@ -195,6 +195,8 @@ function TudyBotMascot({
 
 export function TudyBot() {
   const [open, setOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [formFocused, setFormFocused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [input, setInput] = useState("");
@@ -208,6 +210,47 @@ export function TudyBot() {
   ]);
 
   const listRef = useRef<HTMLDivElement>(null);
+  const nextIdRef = useRef(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 880px)");
+    const sync = () => {
+      setIsMobile(mq.matches);
+      if (!mq.matches) {
+        setFormFocused(false);
+      }
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) return;
+    let clearTimer = 0;
+    const isFormField = (el: EventTarget | null) =>
+      el instanceof HTMLElement &&
+      Boolean(el.closest("input, textarea, select")) &&
+      !el.closest(".tudy-bot-root");
+
+    const onFocusIn = (e: FocusEvent) => {
+      window.clearTimeout(clearTimer);
+      if (isFormField(e.target)) setFormFocused(true);
+    };
+    const onFocusOut = () => {
+      window.clearTimeout(clearTimer);
+      clearTimer = window.setTimeout(() => {
+        if (!isFormField(document.activeElement)) setFormFocused(false);
+      }, 120);
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      window.clearTimeout(clearTimer);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, [isMobile]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -244,7 +287,7 @@ export function TudyBot() {
       window.cancelAnimationFrame(frame);
       video.pause();
     };
-  }, [open]);
+  }, [open, isMobile]);
 
   useEffect(() => {
     if (open && listRef.current) {
@@ -257,28 +300,45 @@ export function TudyBot() {
     if (!trimmed) return;
 
     const reply = findBotReply(trimmed);
-    const now = Date.now();
-    setMessages((prev) => [...prev, { id: `u-${now}`, role: "user", text: trimmed }]);
+    const id = (nextIdRef.current += 1);
+    setMessages((prev) => [...prev, { id: `u-${id}`, role: "user", text: trimmed }]);
     setInput("");
     setThinking(true);
 
     window.setTimeout(() => {
       setMessages((prev) => [
         ...prev,
-        { id: `b-${now + 1}`, role: "bot", text: reply.text, link: reply.link },
+        { id: `b-${id}`, role: "bot", text: reply.text, link: reply.link },
       ]);
       setThinking(false);
     }, 280);
   };
 
+  const rootClass = [
+    "tudy-bot-root",
+    "tudy-video-launcher",
+    isMobile && formFocused && !open ? "is-form-minimized" : "",
+    open ? "is-open" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div ref={rootRef} className="tudy-bot-root tudy-video-launcher">
+    <div ref={rootRef} className={rootClass}>
+      {open && (
+        <div
+          className="tudy-bot-backdrop"
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+        />
+      )}
       {open && (
         <section className="tudy-bot-panel" aria-label="Tudy Q&A assistant">
+          <div className="tudy-bot-sheet-handle" aria-hidden="true" />
           <header className="tudy-bot-head">
             <div className="tudy-bot-title">
               <div className="tudy-bot-avatar">
-                <TudyBotMascot size={34} />
+                <TudyBotMascot size={34} thinking={thinking} />
               </div>
               <div>
                 <strong>Tudy Assistant</strong>
@@ -353,6 +413,7 @@ export function TudyBot() {
             <span className="tudy-bot-invitation">Ask me</span>
           </span>
         )}
+        <span className="tudy-bot-mobile-mascot" aria-hidden="true" />
         <span className="tudy-bot-visual" aria-hidden="true">
           <Image src="/tudy-standing.webp" alt="" width={64} height={80} unoptimized />
           <video ref={videoRef} muted playsInline loop preload="none" width={64} height={80}

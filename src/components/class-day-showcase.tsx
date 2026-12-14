@@ -84,7 +84,6 @@ export function ClassDayShowcase() {
   });
 
   return (
-    <section className="walkthrough-sticky-wrap classday-auto-wrap" id="class-day" aria-labelledby="class-day-heading">
       <div className="shell classday-3col">
         {/* Left: Copy & CTA */}
         <div className="bill9-left">
@@ -162,6 +161,5 @@ export function ClassDayShowcase() {
           </div>
         </fieldset>
       </div>
-    </section>
   );
 }

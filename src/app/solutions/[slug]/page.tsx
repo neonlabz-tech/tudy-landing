@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { DemoBand,PageIntro } from "@/components/layout";
 import { FeatureGrid } from "@/components/sections";
+import { MobileSolutionFeatures } from "@/components/solutions-mobile";
 import { features,solutions } from "@/content/content";
 import { metadata as pageMetadata } from "@/lib/seo";
 type Props={params:Promise<{slug:string}>};
@@ -18,7 +19,8 @@ export async function generateMetadata({params}:Props){
 }
 export default async function SolutionPage({params}:Props){
   const {slug,name,description,example,links}=await getSolution(params);
+  const matched = features.filter((feature)=>links.includes(feature.slug));
   return <><PageIntro title={name} description={description} path={"/solutions/" + slug} parent={{href:"/solutions",label:"Solutions"}}/>
-    <section className="shell section"><div className="inner-solution-example"><h2>A practical example</h2><p>{example}</p></div><h2 className="section-head">Workflows to explore</h2><FeatureGrid items={features.filter((feature)=>links.includes(feature.slug))}/></section><DemoBand/>
+    <section className="shell section"><div className="inner-solution-example"><h2>A practical example</h2><p>{example}</p></div><h2 className="section-head">Workflows to explore</h2><MobileSolutionFeatures items={matched} /><div className="sol-desktop-features"><FeatureGrid items={matched}/></div></section><DemoBand/>
   </>;
 }

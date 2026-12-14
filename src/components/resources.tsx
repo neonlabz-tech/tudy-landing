@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro, Schema } from "@/components/layout";
@@ -14,7 +15,7 @@ export function resourceIndexMetadata(kind:Kind){
 export function ResourceIndex({kind}: {kind:Kind}){
   const entries=publishedResources(kind);
   return <><PageIntro title={names[kind]} description={summaries[kind]} path={"/" + kind}/><section className="shell section content">
-    {entries.length ? <><h2>Latest {kind === "guides" ? "guides" : "articles"}</h2>{entries.map(({slug,title,summary})=><article key={slug}><h3><Link className="text-link" href={"/" + kind + "/" + slug}>{title}</Link></h3><p>{summary}</p></article>)}</> : <>
+    {entries.length ? <><h2>Latest {kind === "guides" ? "guides" : "articles"}</h2><div className="resource-list">{entries.map(({slug,title,summary,image})=><article key={slug} className="resource-item">{image && <Link href={"/" + kind + "/" + slug} className="resource-thumb"><Image src={image.src} alt={image.alt} width={160} height={110} /></Link>}<div className="resource-item-body"><h3><Link className="text-link" href={"/" + kind + "/" + slug}>{title}</Link></h3><p>{summary}</p></div></article>)}</div></> : <>
       <h2>Start with a task</h2><p>These walkthroughs explain the steps your staff can take in Tudy.</p>
       <ul className="inner-resource-list">
         <li><Link className="text-link" href="/how-it-works#workspace-flow">Set up the workspace</Link><p>See how institute records, teacher accounts and student enrolments connect.</p></li>

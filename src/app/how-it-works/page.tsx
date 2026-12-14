@@ -1,6 +1,11 @@
 import Image from "next/image";
 import { site } from "@/config/site";
 import { DemoBand, PageIntro } from "@/components/layout";
+import {
+  MobilePortalTabs,
+  VerticalWorkflowTimeline,
+  WorkflowFullscreenTrigger,
+} from "@/components/how-it-works-mobile";
 import { PortalCards } from "@/components/sections";
 import { metadata as pageMetadata } from "@/lib/seo";
 
@@ -24,6 +29,7 @@ export default function HowItWorks() {
               <div className="workflow-laptop-screen">
                 <Image src="/images/tudy-logo.png" width={1024} height={583} alt={site.name}
                   sizes="(max-width: 640px) 120px, 210px" />
+                <WorkflowFullscreenTrigger />
               </div>
             </div>
             <div className="workflow-laptop-base" aria-hidden="true" />
@@ -36,8 +42,10 @@ export default function HowItWorks() {
         <div className="shell">
           <h2 className="section-head">What each role can see</h2>
           <PortalCards />
+          <MobilePortalTabs />
         </div>
       </section>
+      <VerticalWorkflowTimeline />
       <DemoBand />
     </div>
   );

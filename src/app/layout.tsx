@@ -7,6 +7,7 @@ import { TudyBot } from "@/components/tudy-bot";
 import { site } from "@/config/site";
 import { absolute, organizationId } from "@/lib/seo";
 import "./globals.css";
+import "./mobile.css";
 
 const jakarta = localFont({src:"../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",weight:"200 800",display:"swap",variable:"--font-jakarta"});
 const dmSans = localFont({src:"../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",weight:"100 1000",display:"swap",variable:"--font-dm"});

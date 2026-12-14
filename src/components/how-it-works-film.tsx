@@ -14,8 +14,6 @@ import {
   GraduationCap,
   Megaphone,
   MousePointerClick,
-  Pause,
-  Play,
   QrCode,
   RotateCcw,
   ScanLine,
@@ -187,10 +185,6 @@ export function HowItWorksFilm() {
           <p>{current.caption}</p>
         </div>
         <div className="film-controls">
-          <button type="button" className="film-ctrl-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause walkthrough" : "Play walkthrough"}>
-            {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
-            <span>{playing ? "Pause" : "Play"}</span>
-          </button>
           <button type="button" className="film-ctrl-btn" onClick={() => { setIdx(0); setPlaying(true); }} aria-label="Restart walkthrough">
             <RotateCcw size={15} aria-hidden />
             <span>Restart</span>
@@ -207,7 +201,7 @@ export function HowItWorksFilm() {
             role="tab"
             aria-selected={idx === i}
             className={"film-chapter" + (idx === i ? " is-active" : i < idx ? " is-done" : "")}
-            onClick={() => { setPlaying(false); setIdx(i); }}
+            onClick={() => setIdx(i)}
           >
             <span className="film-ch-bar" aria-hidden="true"><i /></span>
             <span className="film-ch-label">{scene.title}</span>

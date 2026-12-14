@@ -1,0 +1,44 @@
+import { DemoBand, PageIntro, Schema } from "@/components/layout";
+import { site } from "@/config/site";
+import { faqs } from "@/content/content";
+import { metadata as pageMetadata } from "@/lib/seo";
+
+const title = "Frequently asked questions";
+const description = `Common questions about ${site.name}, QR attendance, tuition fee records, and packages in Sri Lanka.`;
+export const metadata = pageMetadata(title, description, "/faq");
+
+export default function FaqPage() {
+  return (
+    <>
+      <PageIntro title={title} description={description} path="/faq" />
+      <section className="shell section">
+        <div className="faq-list">
+          {faqs.map(({ question, answer }, index) => (
+            <details key={question} className="faq-item" open={index === 0}>
+              <summary>
+                <span>{question}</span>
+                <span className="mp-plus" aria-hidden="true" />
+              </summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <DemoBand />
+      <Schema
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: answer,
+            },
+          })),
+        }}
+      />
+    </>
+  );
+}

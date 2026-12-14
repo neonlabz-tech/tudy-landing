@@ -2,10 +2,30 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowRight, BookOpen, Check, Headphones, Layers3, Users, Wallet } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowRight, BookOpen, Check, Headphones, Layers3, Users, Wallet, X } from "lucide-react";
 import { annualDiscount, annualPrice, lkr, plans, recommendedPlan } from "@/config/pricing";
 import { track } from "@/lib/analytics";
+import { SlideSelector, useCardRail } from "./home-slides";
+
+const PLAN_FIT: Record<string, { title: string; body: string }> = {
+  starter: {
+    title: "I run a few classes myself",
+    body: "Start here if you mainly need a student register, a class schedule, manual attendance and tuition fee records.",
+  },
+  growth: {
+    title: "My front desk checks in students",
+    body: "Compare this package if you need QR attendance, a student portal and income and expense tracking.",
+  },
+  professional: {
+    title: "Several teachers run their own batches",
+    body: "Consider the teacher portal and teacher payment tools when teachers need separate access to their work.",
+  },
+  enterprise: {
+    title: "Our institute has additional requirements",
+    body: "Discuss higher capacity, onboarding or custom requirements with the team before choosing a package.",
+  },
+};
 
 const comparePlans = plans.filter((p) => p.id !== "enterprise");
 
@@ -68,11 +88,12 @@ const COMPARISON_GROUPS = [
   },
 ] as const;
 
-export function Pricing({ approved: _approved, comparison = false, compact = false }: { approved: boolean; comparison?: boolean; compact?: boolean }) {
+export function Pricing({ comparison = false, compact = false }: { approved: boolean; comparison?: boolean; compact?: boolean }) {
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   const annual = period === "annual";
   const pillId = useId();
   const visiblePlans = compact ? plans.filter((p) => p.id !== "enterprise") : plans;
+  const { ref, onScroll, index: selectedPlan, select } = useCardRail();
 
   return (
     <>
@@ -109,9 +130,22 @@ export function Pricing({ approved: _approved, comparison = false, compact = fal
           </div>
         </div>
 
-        <div className={compact ? "pricing-grid is-three" : "pricing-grid"}>
+        <div className={compact ? undefined : "mp-only-selector"}>
+          <SlideSelector
+            label="Select package"
+            names={visiblePlans.map((plan) => (plan.id === "professional" ? "Pro" : plan.name))}
+            active={selectedPlan}
+            onSelect={select}
+          />
+        </div>
+        <div
+          className={compact ? "pricing-grid is-three" : "pricing-grid"}
+          ref={ref}
+          onScroll={onScroll}
+        >
           {visiblePlans.map((plan, index) => {
             const isRecommended = plan.id === recommendedPlan;
+            const fit = PLAN_FIT[plan.id];
             return (
               <motion.article
                 key={plan.id}
@@ -127,14 +161,25 @@ export function Pricing({ approved: _approved, comparison = false, compact = fal
                   <p className="plan-audience">{plan.audience}</p>
 
                   <div className="plan-price" aria-live="polite">
-                    {plan.monthly === null ? (
-                      "Contact sales"
-                    ) : (
-                      <>
-                        {lkr(annual ? annualPrice(plan.monthly) / 12 : plan.monthly)}
-                        <small> / month</small>
-                      </>
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={`${plan.id}-${period}`}
+                        className="plan-price-anim"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                      >
+                        {plan.monthly === null ? (
+                          "Contact sales"
+                        ) : (
+                          <>
+                            {lkr(annual ? annualPrice(plan.monthly) / 12 : plan.monthly)}
+                            <small> / month</small>
+                          </>
+                        )}
+                      </motion.span>
+                    </AnimatePresence>
                   </div>
                   <p className="annual-total">
                     {annual && plan.monthly !== null
@@ -173,27 +218,64 @@ export function Pricing({ approved: _approved, comparison = false, compact = fal
 
                   {!compact && (
                     <>
-                      <p className="plan-group-label">INCLUDED</p>
-                      <ul>
-                        {index > 0 && (
-                          <li>
-                            <Check size={15} aria-hidden />
-                            Everything in {plans[index - 1].name}
-                          </li>
+                      <div className="plan-desktop-included">
+                        <p className="plan-group-label">INCLUDED</p>
+                        <ul>
+                          {index > 0 && (
+                            <li>
+                              <Check size={15} aria-hidden />
+                              Everything in {plans[index - 1].name}
+                            </li>
+                          )}
+                          {plan.features.map((feature) => (
+                            <li key={feature}>
+                              <Check size={15} aria-hidden />
+                              {feature}
+                            </li>
+                          ))}
+                          {plan.id === "enterprise" && (
+                            <li>
+                              <Check size={15} aria-hidden />
+                              Additional options discussed with sales
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+
+                      <div className="plan-mobile-extra">
+                        {fit && (
+                          <div className="plan-mobile-fit">
+                            <strong>{fit.title}</strong>
+                            <p>{fit.body}</p>
+                          </div>
                         )}
-                        {plan.features.map((feature) => (
-                          <li key={feature}>
-                            <Check size={15} aria-hidden />
-                            {feature}
-                          </li>
-                        ))}
-                        {plan.id === "enterprise" && (
-                          <li>
-                            <Check size={15} aria-hidden />
-                            Additional options discussed with sales
-                          </li>
-                        )}
-                      </ul>
+                        <details className="mp-inline-details">
+                          <summary>
+                            <span>Included features</span>
+                            <span className="mp-plus" aria-hidden="true" />
+                          </summary>
+                          <ul>
+                            {index > 0 && (
+                              <li>
+                                <Check size={15} aria-hidden />
+                                Everything in {plans[index - 1].name}
+                              </li>
+                            )}
+                            {plan.features.map((feature) => (
+                              <li key={feature}>
+                                <Check size={15} aria-hidden />
+                                {feature}
+                              </li>
+                            ))}
+                            {plan.id === "enterprise" && (
+                              <li>
+                                <Check size={15} aria-hidden />
+                                Additional options discussed with sales
+                              </li>
+                            )}
+                          </ul>
+                        </details>
+                      </div>
                     </>
                   )}
                 </div>
@@ -270,9 +352,130 @@ export function Pricing({ approved: _approved, comparison = false, compact = fal
               </tbody>
             </table>
           </div>
+
+          <MobilePricingAccordions />
         </section>
       )}
     </>
+  );
+}
+
+function MobilePricingAccordions() {
+  const [leftIdx, setLeftIdx] = useState(0);
+  const [rightIdx, setRightIdx] = useState(1);
+
+  return (
+    <div className="mp-accordions">
+      <details className="mp-accordion" open>
+        <summary>
+          <span>Compare packages</span>
+          <span className="mp-plus" aria-hidden="true" />
+        </summary>
+        <div className="mp-accordion-body">
+          <div className="mp-compare-selectors">
+            <label>
+              <span>Package A</span>
+              <select
+                value={leftIdx}
+                onChange={(e) => setLeftIdx(Number(e.target.value))}
+                aria-label="First package to compare"
+              >
+                {comparePlans.map((p, idx) => (
+                  <option key={p.id} value={idx}>{p.name}</option>
+                ))}
+              </select>
+            </label>
+            <span className="mp-vs" aria-hidden="true">vs</span>
+            <label>
+              <span>Package B</span>
+              <select
+                value={rightIdx}
+                onChange={(e) => setRightIdx(Number(e.target.value))}
+                aria-label="Second package to compare"
+              >
+                {comparePlans.map((p, idx) => (
+                  <option key={p.id} value={idx}>{p.name}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="mp-compare-groups">
+            {COMPARISON_GROUPS.map((group, gIdx) => {
+              const Icon = group.icon;
+              return (
+                <details key={group.title} className="mp-compare-group" open={gIdx === 0}>
+                  <summary>
+                    <span className="mp-compare-group-title">
+                      <Icon size={15} aria-hidden />
+                      {group.title}
+                    </span>
+                    <span className="mp-plus" aria-hidden="true" />
+                  </summary>
+                  <div className="mp-compare-rows">
+                    {group.rows.map((row) => {
+                      const leftVal = "values" in row ? row.values[leftIdx] : leftIdx >= row.minCol;
+                      const rightVal = "values" in row ? row.values[rightIdx] : rightIdx >= row.minCol;
+                      return (
+                        <div key={row.label} className="mp-compare-row">
+                          <span className="mp-compare-label">{row.label}</span>
+                          <div className="mp-compare-pair">
+                            <span>
+                              <small>{comparePlans[leftIdx].name}</small>
+                              {typeof leftVal === "boolean" ? (
+                                leftVal ? <Check size={14} className="mp-yes" aria-label="Included" /> : <X size={14} className="mp-no" aria-label="Not included" />
+                              ) : (
+                                <strong>{leftVal}</strong>
+                              )}
+                            </span>
+                            <span>
+                              <small>{comparePlans[rightIdx].name}</small>
+                              {typeof rightVal === "boolean" ? (
+                                rightVal ? <Check size={14} className="mp-yes" aria-label="Included" /> : <X size={14} className="mp-no" aria-label="Not included" />
+                              ) : (
+                                <strong>{rightVal}</strong>
+                              )}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        </div>
+      </details>
+
+      <details className="mp-accordion">
+        <summary>
+          <span>Which plan suits me?</span>
+          <span className="mp-plus" aria-hidden="true" />
+        </summary>
+        <div className="mp-accordion-body mp-fit-list">
+          {plans.map((plan) => {
+            const fit = PLAN_FIT[plan.id];
+            return (
+              <div key={plan.id} className="mp-fit-item">
+                <div className="mp-fit-head">
+                  <strong>{plan.name}</strong>
+                  <Link href={(plan.id === "enterprise" ? "/contact" : "/book-demo") + "?plan=" + plan.id}>
+                    {plan.id === "enterprise" ? "Contact sales" : "Choose"} →
+                  </Link>
+                </div>
+                {fit && (
+                  <>
+                    <div className="mp-fit-title">{fit.title}</div>
+                    <p>{fit.body}</p>
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </details>
+    </div>
   );
 }
 

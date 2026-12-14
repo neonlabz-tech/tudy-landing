@@ -1,4 +1,5 @@
 import { FeaturesBrowser } from "@/components/features-browser";
+import "./mobile.css";
 import { FeaturesWorkflowFilm } from "@/components/features-workflow-film";
 import { DemoBand, PageIntro } from "@/components/layout";
 import { metadata as pageMetadata } from "@/lib/seo";
@@ -7,7 +8,7 @@ const description="Explore student records, QR attendance, tuition payments, sch
 export const metadata=pageMetadata(title,description,"/features");
 
 export default function Features() {
-  return <div className="features-page-bg">
+  return <div className="features-page-bg feature-index">
     <PageIntro title={title} description={description} path="/features" />
     <section className="shell section">
       <div className="inner-section-heading">

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { SlideSelector, useCardRail } from "./home-slides";
 import { AnimatePresence, motion } from "motion/react";
 import {
   CheckCircle2,
@@ -21,17 +22,29 @@ import {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function BentoHighlights() {
+  const { ref, onScroll, index, select } = useCardRail();
   const [qrStep, setQrStep] = useState(0);
   const [feeStep, setFeeStep] = useState(0);
   const [finStep, setFinStep] = useState(0);
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setQrStep((s) => (s + 1) % 4);
-      setFeeStep((s) => (s + 1) % 4);
-      setFinStep((s) => (s + 1) % 4);
-    }, 2200);
-    return () => window.clearInterval(id);
+    const reduce = window.matchMedia("(max-width: 767px) and (prefers-reduced-motion: reduce)");
+    let id: number | undefined;
+    function syncMotion() {
+      window.clearInterval(id);
+      if (reduce.matches) return;
+      id = window.setInterval(() => {
+        setQrStep((s) => (s + 1) % 4);
+        setFeeStep((s) => (s + 1) % 4);
+        setFinStep((s) => (s + 1) % 4);
+      }, 2200);
+    }
+    syncMotion();
+    reduce.addEventListener("change", syncMotion);
+    return () => {
+      window.clearInterval(id);
+      reduce.removeEventListener("change", syncMotion);
+    };
   }, []);
 
   return (
@@ -45,7 +58,7 @@ export function BentoHighlights() {
           <Link className="button secondary" href="/features">All features</Link>
         </div>
 
-        <div className="bento-highlights">
+        <div className="bento-highlights" ref={ref} onScroll={onScroll}>
           {/* Card 1: QR Attendance */}
           <motion.article
             className="bento-card"
@@ -425,6 +438,8 @@ export function BentoHighlights() {
             </div>
           </motion.article>
         </div>
+        <SlideSelector dots label="Core workflows" names={["QR attendance", "Tuition fees", "Institute finances"]}
+          active={index} onSelect={select} />
       </div>
     </section>
   );

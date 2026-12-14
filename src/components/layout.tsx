@@ -36,9 +36,12 @@ export function Header() {
     <Brand />
     <nav aria-label="Main navigation" className="desktop-nav">{navigation()}</nav>
     <div className="desktop-nav actions"><Link className="button primary small" href="/book-demo" data-event="book_demo_click">Book a demo</Link></div>
-    <MobileMenu>
-      {navigation()}<Link className="button primary" href="/book-demo" data-event="book_demo_click">Book a demo</Link>
-    </MobileMenu>
+    <div className="mobile-header-actions">
+      <Link className="button primary small mobile-demo-cta" href="/book-demo" data-event="book_demo_click">Book a demo</Link>
+      <MobileMenu>
+        {navigation()}<Link className="button primary" href="/book-demo" data-event="book_demo_click">Book a demo</Link>
+      </MobileMenu>
+    </div>
   </div></StickyHeader>;
 }
 export function Footer() {
@@ -58,6 +61,28 @@ export function Footer() {
       <div><h2>Explore</h2><Link href="/features/qr-attendance">QR attendance</Link><Link href="/features/student-portal">Student portal</Link><Link href="/features/teacher-portal">Teacher portal</Link><Link href="/blog">Blog</Link><Link href="/faq">FAQs</Link></div>
       <div><h2>Get in touch</h2><Link href="/contact">Contact</Link><Link href="/book-demo" data-event="book_demo_click">Book a demo</Link><Link href="/login">Portal login</Link>{site.email && <a href={"mailto:" + site.email} data-event="contact_click">{site.email}</a>}{site.whatsapp && <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click">WhatsApp</a>}</div>
     </div>
+
+    <div className="footer-mobile">
+      <div className="footer-mobile-head">
+        <Brand />
+        <span className="footer-badge"><span className="footer-badge-dot" aria-hidden="true" />Sri Lanka · LKR</span>
+      </div>
+      <div className="footer-mobile-groups">
+        <details className="footer-mobile-group">
+          <summary><span>Product</span><span className="footer-plus" aria-hidden="true" /></summary>
+          <div className="footer-mobile-links">{links.slice(1,5).map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
+        </details>
+        <details className="footer-mobile-group">
+          <summary><span>Explore</span><span className="footer-plus" aria-hidden="true" /></summary>
+          <div className="footer-mobile-links"><Link href="/solutions">Solutions</Link><Link href="/about">About</Link><Link href="/features/qr-attendance">QR attendance</Link><Link href="/blog">Blog</Link><Link href="/faq">FAQs</Link></div>
+        </details>
+        <details className="footer-mobile-group">
+          <summary><span>Get in touch</span><span className="footer-plus" aria-hidden="true" /></summary>
+          <div className="footer-mobile-links"><Link href="/contact">Contact</Link><Link href="/book-demo" data-event="book_demo_click">Book a demo</Link><Link href="/login">Portal login</Link>{site.email && <a href={"mailto:" + site.email} data-event="contact_click">{site.email}</a>}{site.whatsapp && <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click">WhatsApp</a>}</div>
+        </details>
+      </div>
+    </div>
+
     <div className="footer-bottom">
       <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
       <div className="footer-bottom-links">

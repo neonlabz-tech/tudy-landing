@@ -1,6 +1,8 @@
 /* Global mobile shell, header, footer, chatbot, and page-specific mobile layouts. */
 
 .mobile-header-actions,
+.mobile-drawer,
+.mobile-drawer-backdrop,
 .footer-mobile,
 .tudy-bot-mobile-mascot,
 .tudy-bot-backdrop,
@@ -39,6 +41,7 @@
   }
 
   .mobile-drawer-backdrop {
+    display: block;
     position: fixed;
     inset: 0;
     background: rgba(10, 19, 44, 0.45);

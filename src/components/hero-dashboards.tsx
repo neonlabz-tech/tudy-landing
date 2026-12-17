@@ -107,7 +107,7 @@ export function AdminPortalDashboard() {
           </div>
           <div className="tp-kpi">
             <div className="tp-kpi-top"><span className="tp-kpi-ico is-dark">%</span></div>
-            <small>Today&apos;s attendance</small><b>—</b>
+            <small>Today&apos;s attendance</small><b>-</b>
           </div>
           <div className="tp-kpi">
             <div className="tp-kpi-top"><span className="tp-kpi-ico is-dark"><TrendingUp size={10} /></span></div>

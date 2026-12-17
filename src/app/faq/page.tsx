@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { DemoBand, PageIntro, Schema } from "@/components/layout";
 import { site } from "@/config/site";
 import { faqs } from "@/content/content";
@@ -22,6 +23,18 @@ export default function FaqPage() {
               <p>{answer}</p>
             </details>
           ))}
+        </div>
+        <div className="button-row" style={{ marginTop: "24px", justifyContent: "center" }}>
+          <a
+            className="button whatsapp-btn"
+            href={site.whatsapp || "/contact"}
+            target={site.whatsapp ? "_blank" : undefined}
+            rel={site.whatsapp ? "noopener noreferrer" : undefined}
+            data-event="whatsapp_click"
+          >
+            <WhatsAppIcon size={17} />
+            WhatsApp us
+          </a>
         </div>
       </section>
       <DemoBand />

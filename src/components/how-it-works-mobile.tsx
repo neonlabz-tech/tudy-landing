@@ -15,7 +15,7 @@ const WORKFLOW_STEPS = [
   {
     title: "Choose package",
     summary: "Pick Starter, Growth, Professional, or Enterprise based on your student count.",
-    detail: "Start with what fits today—you can upgrade capacity or add portals as your batches grow.",
+    detail: "Start with what fits today. You can upgrade capacity or add portals as your batches grow.",
   },
   {
     title: "Create workspace",

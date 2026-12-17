@@ -75,7 +75,7 @@ export function HowItWorksFilm() {
                   <div className="fs-box"><small>Workspace</small><b>Administrator Ready</b></div>
                   <div className="fs-box"><small>Portal URL</small><b>sample.tudy.lk</b></div>
                 </div>
-                <div className="fs-banner-ok"><CheckCircle2 size={16} /> Institute workspace created — ready to add teachers, students &amp; batches.</div>
+                <div className="fs-banner-ok"><CheckCircle2 size={16} /> Institute workspace created and ready to add teachers, students &amp; batches.</div>
               </div>
             )}
 

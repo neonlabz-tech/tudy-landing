@@ -28,13 +28,13 @@ const KNOWLEDGE: KnowledgeItem[] = [
   },
   {
     keywords: ["price", "pricing", "cost", "lkr", "plan", "package", "monthly", "annual", "discount", "starter", "growth", "professional", "enterprise"],
-    answer: `Tudy offers 4 packages in LKR: Starter (${lkr(plans[0].monthly!)}/mo, up to 100 students), Growth (${lkr(plans[1].monthly!)}/mo, up to 300 students — most popular), Professional (${lkr(plans[2].monthly!)}/mo, up to 1,000 students), and custom Enterprise. Annual billing saves ${annualDiscount}%.`,
+    answer: `Tudy offers 4 packages in LKR: Starter (${lkr(plans[0].monthly!)}/mo, up to 100 students), Growth (${lkr(plans[1].monthly!)}/mo, up to 300 students, most popular), Professional (${lkr(plans[2].monthly!)}/mo, up to 1,000 students), and custom Enterprise. Annual billing saves ${annualDiscount}%.`,
     link: { label: "Compare all packages", href: "/pricing" },
   },
   {
     keywords: ["demo", "book", "try", "trial", "contact", "sales", "call"],
     answer:
-      "You can book a personalised walkthrough on our demo page — just share your institute name, location, and approximate student count.",
+      "You can book a personalised walkthrough on our demo page. Just share your institute name, location, and approximate student count.",
     link: { label: "Book a demo", href: "/book-demo" },
   },
   {
@@ -79,13 +79,61 @@ const KNOWLEDGE: KnowledgeItem[] = [
   })),
 ];
 
-const MAIN_FAQ_CHIPS = [
+const INITIAL_CHIPS = [
   "How does QR attendance work?",
-  "Can I track unpaid tuition fees?",
   "What are the pricing plans?",
-  "Can teachers see their assigned classes?",
   "How can I book a demonstration?",
 ];
+
+const RELATED_CHIPS: { match: string[]; questions: string[] }[] = [
+  {
+    match: ["qr", "scan", "attendance", "check in", "card"],
+    questions: [
+      "Can I track unpaid tuition fees?",
+      "What portals are included?",
+      "How can I book a demonstration?",
+    ],
+  },
+  {
+    match: ["fee", "fees", "payment", "receipt", "pdf", "unpaid", "finance", "income", "expense"],
+    questions: [
+      "How does QR attendance work?",
+      "What are the pricing plans?",
+      "Can I track institute income and expenses?",
+    ],
+  },
+  {
+    match: ["price", "pricing", "cost", "lkr", "plan", "package", "monthly", "annual", "discount"],
+    questions: [
+      "Do you offer an annual discount?",
+      "How many students can each plan hold?",
+      "How can I book a demonstration?",
+    ],
+  },
+  {
+    match: ["portal", "portals", "teacher", "student", "admin", "classes"],
+    questions: [
+      "Can teachers see their assigned classes?",
+      "How does QR attendance work?",
+      "What are the pricing plans?",
+    ],
+  },
+  {
+    match: ["demo", "book", "try", "contact", "sales", "call"],
+    questions: [
+      "What are the pricing plans?",
+      "What portals are included?",
+      "How does QR attendance work?",
+    ],
+  },
+];
+
+function getRelatedChips(rawInput: string): string[] {
+  const input = rawInput.toLowerCase().trim();
+  const group = RELATED_CHIPS.find((g) => g.match.some((kw) => input.includes(kw)));
+  const candidates = group ? group.questions : INITIAL_CHIPS;
+  return candidates.filter((q) => q.toLowerCase() !== input).slice(0, 3);
+}
 
 function findBotReply(rawInput: string): { text: string; link?: { label: string; href: string } } {
   const input = rawInput.toLowerCase().trim();
@@ -200,6 +248,7 @@ export function TudyBot() {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [input, setInput] = useState("");
+  const [chips, setChips] = useState<string[]>(INITIAL_CHIPS);
   const [thinking, setThinking] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -303,6 +352,7 @@ export function TudyBot() {
     const id = (nextIdRef.current += 1);
     setMessages((prev) => [...prev, { id: `u-${id}`, role: "user", text: trimmed }]);
     setInput("");
+    setChips(getRelatedChips(trimmed));
     setThinking(true);
 
     window.setTimeout(() => {
@@ -368,8 +418,8 @@ export function TudyBot() {
             ))}
           </div>
 
-          <div className="tudy-bot-chips" aria-label="Main FAQ questions">
-            {MAIN_FAQ_CHIPS.map((q) => (
+          <div className="tudy-bot-chips" aria-label="Suggested questions">
+            {chips.map((q) => (
               <button key={q} type="button" onClick={() => ask(q)}>
                 {q}
               </button>

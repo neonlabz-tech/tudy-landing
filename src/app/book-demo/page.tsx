@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { ContactExperience } from "@/components/contact";
+import { BookDemoExperience } from "@/components/book-demo-experience";
 import { selectedPlan } from "@/lib/validation";
 import { leadsConfigured } from "@/lib/leads";
 import { metadata as pageMetadata } from "@/lib/seo";
@@ -15,19 +15,5 @@ export default async function Page({
   searchParams: Promise<{ plan?: string | string[] }>;
 }) {
   const plan = selectedPlan((await searchParams).plan);
-  return (
-    <section className="contact-v2-page">
-      <div className="contact-v2-bg" aria-hidden="true">
-        <span className="contact-v2-orb contact-v2-orb-1" />
-        <span className="contact-v2-orb contact-v2-orb-2" />
-      </div>
-      <div className="shell">
-        <ContactExperience
-          kind="demo"
-          plan={plan}
-          configured={leadsConfigured}
-        />
-      </div>
-    </section>
-  );
+  return <BookDemoExperience plan={plan} configured={leadsConfigured} />;
 }

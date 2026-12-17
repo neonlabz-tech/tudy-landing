@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { Calendar, MessageCircle, Sparkles } from "lucide-react";
+import { Calendar, Sparkles } from "lucide-react";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import {
   motion,
   useMotionTemplate,
@@ -135,7 +136,9 @@ export function DemoBandInteractive({ brandName, whatsappUrl }: DemoBandProps) {
               rel="noopener noreferrer"
               data-event="contact_click"
             >
-              <MessageCircle size={16} className="demo-pill-teal-icon" aria-hidden="true" />
+              <span className="demo-pill-teal-icon" aria-hidden="true">
+                <WhatsAppIcon size={16} />
+              </span>
               <span>Connect on WhatsApp</span>
             </Link>
           )}

@@ -107,13 +107,13 @@ export function DemoBandInteractive({ brandName, whatsappUrl }: DemoBandProps) {
         </div>
 
         <h2>
-          Walk through your next class day{" "}
+          Ready to start your free trial{" "}
           <span className="demo-band-accent">with {brandName}?</span>
         </h2>
 
         <p>
-          Bring your questions about attendance, fees, or how to organise your
-          batches.
+          Set up your institute in minutes - try QR attendance, tuition fee tracking,
+          and dedicated portals with your own batches.
         </p>
 
         <div className="demo-band-actions">
@@ -125,7 +125,7 @@ export function DemoBandInteractive({ brandName, whatsappUrl }: DemoBandProps) {
             <span className="demo-pill-badge" aria-hidden="true">
               <Calendar size={15} />
             </span>
-            <span>Book a Demo</span>
+            <span>Start Free Trial</span>
           </Link>
 
           {whatsappUrl && (

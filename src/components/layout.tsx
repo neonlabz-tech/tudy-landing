@@ -11,7 +11,8 @@ import { absolute } from "@/lib/seo";
 
 const links: readonly [string, string][] = [
   ["Home", "/"], ["Features", "/features"],
-  ["Pricing", "/pricing"], ["How it works", "/how-it-works"], ["Contact", "/contact"],
+  // ["Pricing", "/pricing"],
+  ["How it works", "/how-it-works"], ["Contact", "/contact"],
 ];
 
 function navigation() { return <NavLinks links={links} />; }

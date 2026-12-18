@@ -61,7 +61,7 @@ const FEATURE_META: Record<
   "class-scheduling": {
     portal: "Admin Portal",
     headline: "Schedule Classes Across Portals",
-    caption: "Set day, time, and hall—teachers and students see updates live.",
+    caption: "Set day, time, and hall so teachers and students see updates live.",
   },
   "module-management": {
     portal: "Admin Portal",

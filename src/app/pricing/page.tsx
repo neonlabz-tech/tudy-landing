@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Building2, GraduationCap, QrCode, Users } from "lucide-react";
-import { DemoBand, PageIntro } from "@/components/layout";
+import { Breadcrumb, DemoBand } from "@/components/layout";
 import { Pricing } from "@/components/pricing";
 import { plans, recommendedPlan } from "@/config/pricing";
 import { site } from "@/config/site";
@@ -19,8 +19,8 @@ const planExamples = [
 export default function PricingPage() {
   return (
     <>
-      <PageIntro title={title} description={description} path="/pricing" />
-      <section className="shell section"><Pricing approved={site.pricingApproved} comparison /></section>
+      <Breadcrumb items={[{ label: title, href: "/pricing" }]} />
+      <Pricing approved={site.pricingApproved} comparison showHero />
       <section className="section inner-plan-section">
         <div className="shell">
           <div className="inner-section-heading">

@@ -58,8 +58,8 @@
     text-align: center;
     max-width: 500px;
   }
-  .hero .hero-copy h1 { font-size: min(11.25cqw, 3.15rem); line-height: 1.08; margin-bottom: 12px; }
-  .hero .hero-subline { font-size: .86em; }
+  .hero .hero-copy h1 { font-size: min(10.6cqw, 3.25rem); line-height: 1.04; margin-bottom: 12px; }
+  .hero .hero-subline { font-size: .78em; }
   .hero .hero-copy>p:not(.eyebrow) { font-size: .96rem; line-height: 1.45; margin: 0 auto; max-width: 360px; text-wrap: balance; }
   .hero .button-row { margin-top: 17px; justify-content: center; flex-wrap: nowrap; gap: 9px; }
   .hero .button-row .button { min-height: 46px; font-size: clamp(.82rem,3.7vw,.94rem); padding: 8px clamp(10px,4vw,21px); }

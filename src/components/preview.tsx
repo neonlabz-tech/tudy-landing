@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { ReadingBot } from "./reading-bot";
 import { motion, useReducedMotion } from "motion/react";
 import {
   AdminPortalDashboard,
@@ -63,14 +63,7 @@ export function DashboardPreview() {
                 </div>}
               </div>
             </div>
-            <Image
-              className="laptop-reading-sticker"
-              src="/images/tudy-reading-3d.webp"
-              alt=""
-              width={360}
-              height={652}
-              sizes="(max-width: 880px) 19vw, 150px"
-            />
+            <ReadingBot />
           </div>
         </div>
 

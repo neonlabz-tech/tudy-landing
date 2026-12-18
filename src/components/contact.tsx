@@ -22,9 +22,12 @@ function contactChannels(): Channel[] {
           kind: "phone",
         }
       : null,
-    site.whatsapp
-      ? { href: site.whatsapp, label: "Message on WhatsApp", event: "whatsapp_click", kind: "whatsapp" }
-      : null,
+    {
+      href: site.whatsapp || "/contact",
+      label: "WhatsApp us",
+      event: "whatsapp_click",
+      kind: "whatsapp",
+    },
     site.booking
       ? { href: site.booking, label: "Open demo calendar", event: "book_demo_click", kind: "booking" }
       : null,

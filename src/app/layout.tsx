@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
-import { Footer, Header, Schema } from "@/components/layout";
+import { FloatingWhatsApp, Footer, Header, Schema } from "@/components/layout";
 import { MotionProvider } from "@/components/motion";
 import { TudyBot } from "@/components/tudy-bot";
 import { site } from "@/config/site";
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: {children:React.ReactNode}) {
   return <html lang="en-LK" className={jakarta.variable + " " + dmSans.variable + " " + oswald.variable}><body>
     <MotionProvider>
-      <a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/><TudyBot/>
+      <a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/><FloatingWhatsApp/><TudyBot/>
     </MotionProvider>
     {site.analytics && <Analytics id={site.analytics}/>}
     <Schema data={{"@context":"https://schema.org","@graph":[

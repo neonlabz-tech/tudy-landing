@@ -6,11 +6,11 @@ import Image from "next/image";
 import {
   CalendarCheck,
   Mail,
-  MessageCircle,
   MessageSquare,
   Phone,
   Sparkles,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import {
   motion,
   useMotionTemplate,
@@ -40,7 +40,7 @@ const copyByVariant = {
     cardKicker: "Direct message",
     cardTitle: "Send us a note",
     cardBody:
-      "Tell us what you\u2019d like to simplify—attendance, fees, or batch scheduling.",
+      "Tell us what you\u2019d like to simplify: attendance, fees, or batch scheduling.",
     heroTag: "Tudy Support",
     heroTitle: "Friendly guidance, zero pressure",
     heroBody:
@@ -51,11 +51,6 @@ const copyByVariant = {
         title: "Share your setup",
         body: "Tell us your batch sizes, subjects, or any specific workflow questions.",
         icon: MessageSquare,
-      },
-      {
-        title: "We review your needs",
-        body: "Our team maps out the right package and portal setup for your institute.",
-        icon: Sparkles,
       },
       {
         title: "Quick reply or walkthrough",
@@ -75,7 +70,7 @@ const copyByVariant = {
     cardKicker: "Book a walkthrough",
     cardTitle: "Schedule your demo",
     cardBody:
-      "Share your batch count and the workflows you want to see—we\u2019ll tailor the session to your setup.",
+      "Share your batch count and the workflows you want to see, and we\u2019ll tailor the session to your setup.",
     heroTag: "Live Demo",
     heroTitle: "Tailored to your timetable",
     heroBody:
@@ -99,7 +94,7 @@ const copyByVariant = {
       },
     ],
     privacy:
-      "No live student data needed—we walk through with sample Sri Lankan class records.",
+      "No live student data needed. We walk through with sample Sri Lankan class records.",
   },
 } as const;
 
@@ -110,7 +105,7 @@ function channelIcon(kind: Channel["kind"]) {
     case "phone":
       return <Phone size={16} aria-hidden="true" />;
     case "whatsapp":
-      return <MessageCircle size={16} aria-hidden="true" />;
+      return <WhatsAppIcon size={16} />;
     case "booking":
       return <CalendarCheck size={16} aria-hidden="true" />;
   }
@@ -252,9 +247,9 @@ export function ContactExperienceClient({
                     key={href}
                     href={href}
                     data-event={event}
-                    target={kind === "whatsapp" ? "_blank" : undefined}
-                    rel={kind === "whatsapp" ? "noopener noreferrer" : undefined}
-                    className="contact-v2-channel-link"
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className={`contact-v2-channel-link${kind === "whatsapp" ? " is-whatsapp" : ""}`}
                   >
                     <span className="contact-v2-channel-ico">
                       {channelIcon(kind)}

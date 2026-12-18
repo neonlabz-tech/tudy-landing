@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { Calendar, MessageCircle, Sparkles } from "lucide-react";
+import { Calendar, Sparkles } from "lucide-react";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import {
   motion,
   useMotionTemplate,
@@ -106,13 +107,13 @@ export function DemoBandInteractive({ brandName, whatsappUrl }: DemoBandProps) {
         </div>
 
         <h2>
-          Walk through your next class day{" "}
+          Ready to start your free trial{" "}
           <span className="demo-band-accent">with {brandName}?</span>
         </h2>
 
         <p>
-          Bring your questions about attendance, fees, or how to organise your
-          batches.
+          Set up your institute in minutes - try QR attendance, tuition fee tracking,
+          and dedicated portals with your own batches.
         </p>
 
         <div className="demo-band-actions">
@@ -124,7 +125,7 @@ export function DemoBandInteractive({ brandName, whatsappUrl }: DemoBandProps) {
             <span className="demo-pill-badge" aria-hidden="true">
               <Calendar size={15} />
             </span>
-            <span>Book a Demo</span>
+            <span>Start Free Trial</span>
           </Link>
 
           {whatsappUrl && (
@@ -135,7 +136,9 @@ export function DemoBandInteractive({ brandName, whatsappUrl }: DemoBandProps) {
               rel="noopener noreferrer"
               data-event="contact_click"
             >
-              <MessageCircle size={16} className="demo-pill-teal-icon" aria-hidden="true" />
+              <span className="demo-pill-teal-icon" aria-hidden="true">
+                <WhatsAppIcon size={16} />
+              </span>
               <span>Connect on WhatsApp</span>
             </Link>
           )}

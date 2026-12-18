@@ -173,7 +173,7 @@
   }
 
   .brand-logo {
-    height: 28px;
+    height: 36px;
     width: auto;
   }
 
@@ -233,7 +233,7 @@
   }
 
   .footer-mobile-head .brand-logo {
-    height: 21px;
+    height: 34px;
   }
 
   .footer-mobile-groups {
@@ -307,6 +307,11 @@
     font-size: 0.85rem;
     padding: 5px 0;
     overflow-wrap: anywhere;
+  }
+
+  .footer-mobile-links .footer-socials {
+    grid-column: 1 / -1;
+    margin-top: 8px;
   }
 
   .footer-bottom {
@@ -893,6 +898,11 @@ details[open] > summary .mp-plus::after {
   .compare-table-wrap,
   .inner-plan-section {
     display: none;
+  }
+
+  .comparison {
+    padding: 18px 14px !important;
+    border-radius: 18px;
   }
 
   .plan-mobile-extra {
@@ -1742,5 +1752,418 @@ details[open] > summary .mp-plus::after {
 
   .hw-workflow-section.section {
     padding-block: 28px;
+  }
+}
+
+.home-billing-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 880px) {
+  .home-billing-row {
+    justify-content: center;
+  }
+}
+
+/* Dedicated Book a Demo UI (distinct from Contact) */
+.demo-v2-page {
+  background: #f5f8ff;
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.demo-v2-hero {
+  background: radial-gradient(circle at 82% 25%, rgba(59, 130, 246, 0.28), transparent 50%),
+    linear-gradient(135deg, #0a1433 0%, #132b6b 100%);
+  color: #fff;
+  padding-block: clamp(28px, 4.5vw, 48px) clamp(46px, 6vw, 68px);
+}
+
+.demo-v2-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.demo-v2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(147, 197, 253, 0.32);
+  color: #dbeafe;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-v2-hero-copy h1 {
+  color: #fff;
+  margin-top: 12px;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.06;
+}
+
+.demo-v2-hero-copy h1 span {
+  color: #7dd3fc;
+}
+
+.demo-v2-hero-copy p {
+  color: #cbd5e1;
+  margin-top: 10px;
+  max-width: 52ch;
+  font-size: 1rem;
+}
+
+.demo-v2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #e0f2fe;
+}
+
+.demo-v2-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-v2-chips svg {
+  color: #34d399;
+}
+
+.demo-v2-hero-preview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.demo-v2-preview-card {
+  width: 100%;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.demo-v2-preview-card small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #93c5fd;
+}
+
+.demo-v2-preview-card strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #fff;
+  margin-top: 4px;
+}
+
+.demo-v2-preview-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.demo-v2-preview-card li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+
+.demo-v2-preview-card li span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.35);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.demo-v2-hero-bot {
+  width: 118px;
+  height: auto;
+  margin-left: -24px;
+  margin-bottom: -14px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+}
+
+.demo-v2-main {
+  margin-top: -28px;
+  position: relative;
+  z-index: 2;
+}
+
+.demo-v2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 22px;
+  align-items: start;
+}
+
+@media (min-width: 901px) {
+  .demo-v2-aside {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.demo-v2-form-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 22px 48px -24px rgba(15, 31, 75, 0.22);
+  overflow: hidden;
+}
+
+.demo-v2-form-accent {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1d4ed8, #0ea5e9, #10b981);
+}
+
+.demo-v2-form-head {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-v2-form-head h2 {
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+}
+
+.demo-v2-form-head p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.demo-v2-form-card .lead-form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.demo-v2-agenda-card {
+  position: relative;
+  overflow: hidden;
+  background: #0a132c;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.01) 6px,
+      rgba(5, 10, 28, 0.3) 22px,
+      rgba(5, 10, 28, 0.45) 28px
+    ),
+    radial-gradient(ellipse 65% 85% at 88% 12%, rgba(59, 130, 246, 0.32), transparent 65%),
+    radial-gradient(ellipse 55% 70% at 12% 92%, rgba(8, 116, 93, 0.24), transparent 62%);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 20px;
+  padding: 22px;
+  color: #fff;
+  box-shadow: 0 24px 52px -26px rgba(10, 19, 44, 0.65);
+}
+
+.demo-v2-agenda-card h3 {
+  font-size: 1.08rem;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.demo-v2-agenda-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.demo-v2-agenda-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.demo-v2-agenda-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(147, 197, 253, 0.28);
+  color: #93c5fd;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.demo-v2-agenda-list strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #fff;
+}
+
+.demo-v2-agenda-list p {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin: 2px 0 0;
+}
+
+.demo-v2-mobile-agenda .demo-v2-agenda-ico {
+  background: #eff6ff;
+  border: 0;
+  color: var(--brand);
+}
+
+.demo-v2-mobile-agenda .demo-v2-agenda-list strong {
+  color: var(--ink);
+}
+
+.demo-v2-mobile-agenda .demo-v2-agenda-list p {
+  color: var(--muted);
+}
+
+.demo-v2-quick-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(147, 197, 253, 0.18);
+}
+
+.demo-v2-quick-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f4f7ff;
+  border: 1px solid #dbe5f8;
+  color: var(--brand-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.demo-v2-quick-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -8px rgba(15, 31, 75, 0.25);
+}
+
+.demo-v2-quick-link.is-whatsapp {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border-color: #15803d;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.45);
+}
+
+.demo-v2-quick-link.is-whatsapp:hover {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  box-shadow: 0 12px 24px -6px rgba(22, 163, 74, 0.55);
+}
+
+.demo-v2-quick-link.is-whatsapp svg {
+  color: #ffffff;
+  flex: none;
+}
+
+.demo-v2-mobile-agenda {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .demo-v2-hero {
+    padding-block: 20px 30px;
+  }
+
+  .demo-v2-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-v2-hero-preview,
+  .demo-v2-chips,
+  .demo-v2-agenda-card,
+  .demo-v2-form-head {
+    display: none;
+  }
+
+  .demo-v2-hero-copy h1 {
+    font-size: clamp(1.65rem, 7vw, 2.05rem);
+    margin-top: 8px;
+  }
+
+  .demo-v2-hero-copy p {
+    font-size: 0.88rem;
+    margin-top: 6px;
+  }
+
+  .demo-v2-main {
+    margin-top: -16px;
+  }
+
+  .demo-v2-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .demo-v2-form-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .demo-v2-mobile-agenda {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0 14px;
+  }
+
+  .demo-v2-mobile-agenda summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    font-size: 0.88rem;
+    font-weight: 750;
+    color: var(--brand-dark);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .demo-v2-mobile-agenda summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .demo-v2-mobile-agenda .demo-v2-agenda-list {
+    padding-bottom: 14px;
   }
 }

@@ -69,7 +69,7 @@ const scenes: readonly {
     title: "2. Register a New Student",
     portal: "Admin Portal",
     role: "admin",
-    action: "Register Bhargav — auto-generates ID, QR card & student password",
+    action: "Register Bhargav to auto-generate ID, QR card & student password",
     cursor: [
       { x: "36%", y: "26%", delay: 0.35, click: true },
       { x: "36%", y: "39%", delay: 1.4, click: true },
@@ -423,7 +423,7 @@ function Scene({idx}: {idx:number}) {
                   <div className="wfm-kpi"><span className="wfm-kpi-ico is-sky"><UserCheck size={13} /></span><small>Active students</small><b>3</b><span>100% of enrollment</span></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><Users size={13} /></span><small>Total teachers</small><b>2</b><span>2 currently active</span></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico is-sky"><BookOpen size={13} /></span><small>Active modules</small><b>4</b><span>4 modules in total</span></div>
-                  <div className="wfm-kpi"><span className="wfm-kpi-ico"><b>%</b></span><small>Today&apos;s attendance</small><b>—</b></div>
+                  <div className="wfm-kpi"><span className="wfm-kpi-ico"><b>%</b></span><small>Today&apos;s attendance</small><b>-</b></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><TrendingUp size={13} /></span><small>Monthly income</small><b>LKR 77,500</b></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><TrendingDown size={13} /></span><small>Monthly expenses</small><b>LKR 4,000</b></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><Wallet size={13} /></span><small>Outstanding payments</small><b>LKR 237,500</b><span>3 students with balances</span></div>
@@ -770,7 +770,7 @@ function Scene({idx}: {idx:number}) {
                 <div className="wfm-kpi-grid5">
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><BookOpen size={12} /></span><small>Registered modules</small><b>2</b></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico is-sky"><Calendar size={12} /></span><small>Classes this week</small><b>1</b></div>
-                  <div className="wfm-kpi"><span className="wfm-kpi-ico"><UserCheck size={12} /></span><small>Attendance rate</small><b>—</b></div>
+                  <div className="wfm-kpi"><span className="wfm-kpi-ico"><UserCheck size={12} /></span><small>Attendance rate</small><b>-</b></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><ClipboardList size={12} /></span><small>Open assignments</small><b>0</b></div>
                   <div className="wfm-kpi"><span className="wfm-kpi-ico"><Wallet size={12} /></span><small>Outstanding balance</small><b>LKR 10,000</b></div>
                 </div>

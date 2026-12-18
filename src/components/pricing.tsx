@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, BookOpen, Check, Headphones, Layers3, Users, Wallet, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Headphones, Layers3, Tag, Users, Wallet, X } from "lucide-react";
 import { annualDiscount, annualPrice, lkr, plans, recommendedPlan } from "@/config/pricing";
 import { track } from "@/lib/analytics";
 import { SlideSelector, useCardRail } from "./home-slides";
@@ -88,47 +88,128 @@ const COMPARISON_GROUPS = [
   },
 ] as const;
 
-export function Pricing({ comparison = false, compact = false }: { approved: boolean; comparison?: boolean; compact?: boolean }) {
+export function Pricing({
+  comparison = false,
+  compact = false,
+  showHero = false,
+}: {
+  approved: boolean;
+  comparison?: boolean;
+  compact?: boolean;
+  showHero?: boolean;
+}) {
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
   const annual = period === "annual";
   const pillId = useId();
   const visiblePlans = compact ? plans.filter((p) => p.id !== "enterprise") : plans;
   const { ref, onScroll, index: selectedPlan, select } = useCardRail();
 
+  const billingFieldset = (heroMode: boolean) => (
+    <fieldset className={heroMode ? "billing is-hero-billing" : "billing"}>
+      <legend className="sr-only">Billing period</legend>
+      {(["monthly", "annual"] as const).map((value) => (
+        <label key={value}>
+          <input
+            type="radio"
+            name="billing-period"
+            value={value}
+            checked={period === value}
+            onChange={() => {
+              setPeriod(value);
+              track("billing_period_change", { billing_period: value });
+            }}
+          />
+          <span>
+            {period === value && (
+              <motion.span
+                layoutId={"billing-" + pillId}
+                className="pill-bg"
+                transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              />
+            )}
+            {value === "monthly"
+              ? "Monthly"
+              : heroMode
+                ? "Annual"
+                : "Annual · Save " + annualDiscount + "%"}
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  );
+
   return (
     <>
-      <div className="pricing-board">
-        <div className="pricing-board-head">
-          <div>
-            <fieldset className="billing">
-              <legend className="sr-only">Billing period</legend>
-              {(["monthly", "annual"] as const).map((value) => (
-                <label key={value}>
-                  <input
-                    type="radio"
-                    name="billing-period"
-                    value={value}
-                    checked={period === value}
-                    onChange={() => {
-                      setPeriod(value);
-                      track("billing_period_change", { billing_period: value });
-                    }}
-                  />
-                  <span>
-                    {period === value && (
-                      <motion.span
-                        layoutId={"billing-" + pillId}
-                        className="pill-bg"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      />
-                    )}
-                    {value === "monthly" ? "Monthly" : "Annual · Save " + annualDiscount + "%"}
-                  </span>
-                </label>
-              ))}
-            </fieldset>
+      {showHero && (
+        <section className="pricing-hero" data-page="/pricing">
+          <div className="pricing-hero-waves" aria-hidden="true">
+            <svg viewBox="0 0 1440 460" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="pricing-wave-tl" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#cfe2ff" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#e0edff" stopOpacity="0.65" />
+                </linearGradient>
+                <linearGradient id="pricing-wave-br" x1="100%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stopColor="#cfe2ff" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#e0edff" stopOpacity="0.7" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M-40 310 C 130 245, 230 95, 310 -30 L -40 -30 Z"
+                fill="url(#pricing-wave-tl)"
+              />
+              <path
+                d="M1480 110 C 1290 165, 1190 310, 1080 470 L 1480 470 Z"
+                fill="url(#pricing-wave-br)"
+              />
+            </svg>
           </div>
-        </div>
+          <div className="shell pricing-hero-inner">
+            <span className="pricing-hero-pill">Pricing</span>
+            <h1>
+              Simple, transparent pricing
+              <br />
+              for your <em>tuition institute.</em>
+            </h1>
+            <p>Choose a plan that fits your institute&apos;s size and grow with Tudy.</p>
+            <div className="pricing-hero-toggle">
+              <div className="pricing-hero-toggle-wrap">
+                <svg
+                  className="pricing-toggle-spark"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 2.5L17.4 9M8 7L12 12M2 15.5L8.2 17"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                {billingFieldset(true)}
+              </div>
+              <span className="pricing-save-pill">
+                <Tag size={14} aria-hidden />
+                Save {annualDiscount}% annually
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
+      <div className={showHero ? "shell section pricing-main-section" : undefined}>
+        <div className="pricing-board">
+          {!showHero && (
+            <div className="pricing-board-head">
+              <div className="home-billing-row">
+                {billingFieldset(true)}
+                <span className="pricing-save-pill">
+                  <Tag size={14} aria-hidden />
+                  Save {annualDiscount}% annually
+                </span>
+              </div>
+            </div>
+          )}
 
         <div className={compact ? undefined : "mp-only-selector"}>
           <SlideSelector
@@ -321,7 +402,9 @@ export function Pricing({ comparison = false, compact = false }: { approved: boo
               <caption className="sr-only">Tudy subscription package comparison</caption>
               <thead>
                 <tr>
-                  <th scope="col" className="compare-feature-col" />
+                  <th scope="col" className="compare-feature-col">
+                    <span className="compare-key-title">Key Features</span>
+                  </th>
                   {comparePlans.map((plan) => {
                     const isRecommended = plan.id === recommendedPlan;
                     return (
@@ -331,12 +414,6 @@ export function Pricing({ comparison = false, compact = false }: { approved: boo
                         className={isRecommended ? "is-highlighted" : ""}
                       >
                         <span className="compare-plan-name">{plan.name}</span>
-                        <Link
-                          className={"button small " + (isRecommended ? "primary" : "secondary")}
-                          href={"/book-demo?plan=" + plan.id}
-                        >
-                          {"Choose " + plan.name}
-                        </Link>
                       </th>
                     );
                   })}
@@ -350,12 +427,34 @@ export function Pricing({ comparison = false, compact = false }: { approved: boo
                   );
                 })}
               </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" aria-label="Select a package" />
+                  {comparePlans.map((plan) => {
+                    const isRecommended = plan.id === recommendedPlan;
+                    return (
+                      <td
+                        key={plan.id}
+                        className={isRecommended ? "is-highlighted" : ""}
+                      >
+                        <Link
+                          className={"compare-cta " + (isRecommended ? "is-primary" : "is-outline")}
+                          href={"/book-demo?plan=" + plan.id}
+                        >
+                          {"Choose " + plan.name}
+                        </Link>
+                      </td>
+                    );
+                  })}
+                </tr>
+              </tfoot>
             </table>
           </div>
 
           <MobilePricingAccordions />
         </section>
       )}
+      </div>
     </>
   );
 }
@@ -495,12 +594,19 @@ function FragmentGroup({
   return (
     <>
       <tr className="compare-group-row">
-        <th scope="colgroup" colSpan={comparePlans.length + 1}>
+        <th scope="rowgroup">
           <span className="compare-group-title">
             <Icon size={16} aria-hidden />
             {title}
           </span>
         </th>
+        {comparePlans.map((plan) => (
+          <td
+            key={plan.id}
+            className={plan.id === recommendedPlan ? "is-highlighted" : ""}
+            aria-hidden="true"
+          />
+        ))}
       </tr>
       {rows.map((row) => (
         <tr key={row.label}>
@@ -523,7 +629,7 @@ function FragmentGroup({
                   </span>
                 ) : (
                   <span className="compare-dash" aria-label="Not included">
-                    —
+                    -
                   </span>
                 )}
               </td>

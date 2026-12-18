@@ -124,7 +124,7 @@ export function LeadForm({kind,plan,configured}: {kind:"demo"|"contact";plan:str
     {!isContact && (
       <div className="lf-step-bar" aria-live="polite">
         <div className="lf-step-meta">
-          <strong>{step === 1 ? "Step 1 of 2 — Your details" : "Step 2 of 2 — Your requirements"}</strong>
+          <strong>{step === 1 ? "Step 1 of 2: Your details" : "Step 2 of 2: Your requirements"}</strong>
           <span>{step === 1 ? "50%" : "100%"}</span>
         </div>
         <div className="lf-step-track" aria-hidden="true">

@@ -1635,8 +1635,49 @@ a.contact-v2-channel-link.is-whatsapp .contact-v2-channel-ico{
 .contact-compose .lead-form button[type=submit]{display:flex;min-width:155px;margin:18px auto 0;border-radius:999px}
 .contact-compose .check-field{font-size:.91rem}
 .contact-compose .form-grid:has(.form-error) .field [aria-invalid=true]{border-color:#a62640}
-.contact-message-sent{padding:20px;border:1px solid #a7d9c9;border-radius:13px;background:#eafbF4;text-align:center}
-.contact-message-sent p{color:#165744}
+.contact-message-sent{
+  padding:clamp(24px,3.5vw,36px) clamp(18px,3vw,28px);
+  border:1px solid #d1fae5;
+  border-radius:18px;
+  background:linear-gradient(180deg,#f0fdf7 0%,#ffffff 100%);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.cms-icon{
+  width:56px;height:56px;border-radius:999px;
+  display:grid;place-items:center;
+  background:#10b981;color:#fff;
+  box-shadow:0 12px 24px -8px rgba(16,185,129,.45);
+  margin-bottom:14px;
+}
+.contact-message-sent h3{
+  margin:0 0 8px;
+  font-family:var(--font-jakarta),sans-serif;
+  font-size:clamp(1.35rem,2.4vw,1.65rem);
+  font-weight:800;
+  color:#091749;
+}
+.cms-sub{
+  margin:0 0 18px;
+  max-width:38ch;
+  font-size:.95rem;
+  color:#475569;
+}
+.cms-meta{
+  display:flex;flex-direction:column;gap:8px;
+  width:100%;max-width:360px;
+  padding:12px 14px;margin-bottom:20px;
+  border-radius:12px;background:#f8faff;border:1px solid #e2ecfb;
+  text-align:left;
+}
+.cms-meta span{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.84rem;font-weight:550;color:#1e293b;
+}
+.cms-meta svg{color:var(--brand);flex-shrink:0}
+.cms-actions{justify-content:center}
 .contact-bot-illustration{
   display:block;justify-self:start;align-self:end;width:min(100%,220px);height:auto;
   animation:contact-bot-appear .55s ease-out both;

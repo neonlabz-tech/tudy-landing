@@ -54,11 +54,12 @@ export function ContactExperience({
   kind?: "contact" | "demo";
 }) {
   const channels = contactChannels();
+  const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   return (
     <ContactExperienceClient
       channels={channels}
       variant={kind}
-      formSlot={<LeadForm kind={kind} plan={plan} configured={configured} />}
+      formSlot={<LeadForm kind={kind} plan={plan} configured={configured} web3FormsKey={web3FormsKey} />}
     />
   );
 }

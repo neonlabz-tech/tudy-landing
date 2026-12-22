@@ -4,7 +4,7 @@ const dev = process.env.NODE_ENV !== "production";
 const policy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (dev ? " 'unsafe-eval'" : "") + " https://www.googletagmanager.com",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com",
+  "connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.google-analytics.com",
   "font-src 'self'",

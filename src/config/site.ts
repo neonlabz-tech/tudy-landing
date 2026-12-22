@@ -15,7 +15,7 @@ export const site = {
   url: canonical?.origin || "https://tudy.example",
   indexable: canonical?.protocol === "https:" && process.env.ENABLE_INDEXING === "true",
   app: webUrl(process.env.APP_URL)?.origin,
-  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.CONTACT_EMAIL || "") ? process.env.CONTACT_EMAIL : undefined,
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.CONTACT_EMAIL || "support@tudy.lk") ? (process.env.CONTACT_EMAIL || "support@tudy.lk") : undefined,
   phone: /^\+?[\d ()-]{7,22}$/.test(process.env.CONTACT_PHONE || "") ? process.env.CONTACT_PHONE : undefined,
   whatsapp: /^\d{8,15}$/.test(process.env.WHATSAPP_NUMBER || "94714312538") ? "https://wa.me/" + (process.env.WHATSAPP_NUMBER || "94714312538") : undefined,
   booking: webUrl(process.env.DEMO_BOOKING_URL)?.href,

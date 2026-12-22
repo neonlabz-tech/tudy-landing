@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { DemoBand, PageIntro, Schema } from "@/components/layout";
 import { site } from "@/config/site";
@@ -35,6 +36,16 @@ export default function FaqPage() {
             <WhatsAppIcon size={17} />
             WhatsApp us
           </a>
+          {site.email && (
+            <a
+              className="button secondary"
+              href={"mailto:" + site.email}
+              data-event="contact_click"
+            >
+              <Mail size={16} aria-hidden />
+              {site.email}
+            </a>
+          )}
         </div>
       </section>
       <DemoBand />

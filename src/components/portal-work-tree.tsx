@@ -240,7 +240,7 @@ export function PortalWorkTree() {
           <div className="wt-col-hub">
             <div ref={hubRef} className="wt-center-hub">
               <div className="wt-hub-brand">
-                <Image src="/images/tudy-footer-logo.png" alt="Tudy" width={1024} height={583} className="wt-hub-logo" />
+                <Image src="/images/tudy-logo-light.png" alt="Tudy" width={1024} height={583} className="wt-hub-logo" />
                 <div>
                   <strong>Tudy Workspace</strong>
                   <span className="wt-hub-live"><i aria-hidden="true" /> Connected</span>

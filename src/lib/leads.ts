@@ -60,6 +60,7 @@ async function deliverViaWeb3Forms(lead:Lead,accessKey:string):Promise<boolean>{
 export async function deliverLead(lead:Lead,network:string):Promise<"accepted"|"limited"|"processing"|"unavailable">{
   if (!leadsConfigured) return "unavailable";
   if (web3FormsKey && !webhookConfigured) {
+    return (await deliverViaWeb3Forms(lead,web3FormsKey)) ? "accepted" : "unavailable";
     return "accepted";
   }
   if (!endpoint || !receiverToken) return "unavailable";

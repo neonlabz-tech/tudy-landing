@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { MobileMenu } from "@/components/mobile-menu";
 import { DemoBandInteractive } from "@/components/demo-band";
@@ -18,7 +19,7 @@ const links: readonly [string, string][] = [
 function navigation() { return <NavLinks links={links} />; }
 
 export function Brand({ variant = "default" }: { variant?: "default" | "footer" }) {
-  const src = variant === "footer" ? "/images/tudy-footer-logo.png" : "/images/tudy-logo.png";
+  const src = variant === "footer" ? "/images/tudy-logo-light.png" : "/images/tudy-logo.png";
   return (
     <Link href="/" className="brand" aria-label={site.name}>
       <Image
@@ -91,7 +92,7 @@ const socials = [
 
 function FooterSocials() {
   return (
-    <div className="footer-socials" aria-label="Social media">
+    <div className="footer-socials" aria-label="Social media and email">
       {socials.map(({ name, href, icon }) => (
         <a
           key={name}
@@ -105,6 +106,17 @@ function FooterSocials() {
           {icon}
         </a>
       ))}
+      {site.email && (
+        <a
+          href={"mailto:" + site.email}
+          aria-label={"Email " + site.email}
+          title={site.email}
+          className="footer-social-link"
+          data-event="contact_click"
+        >
+          <Mail size={16} aria-hidden />
+        </a>
+      )}
     </div>
   );
 }
@@ -118,9 +130,9 @@ export function Footer() {
         <Brand variant="footer" />
         <p>Tuition management software for Sri Lankan tutors and institutes, developed by {site.company}.</p>
       </div>
-      <div><h2>Product</h2>{links.slice(1,5).map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
+      <div><h2>Quick links</h2>{links.map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
       <div><h2>Explore</h2><Link href="/features/qr-attendance">QR attendance</Link><Link href="/features/fee-management">Tuition fees</Link><Link href="/features/student-management">Student management</Link><Link href="/features/class-scheduling">Class scheduling</Link></div>
-      <div><h2>Get in touch</h2><Link href="/contact">Contact</Link><Link href="/book-demo" data-event="book_demo_click">Book a demo</Link>{site.email && <a href={"mailto:" + site.email} data-event="contact_click">{site.email}</a>}{site.whatsapp && <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click">WhatsApp</a>}<FooterSocials /></div>
+      <div><h2>Legal</h2><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-and-conditions">Terms &amp; Conditions</Link><Link href="/payment-policy">Payment policy</Link></div>
     </div>
 
     <div className="footer-mobile">
@@ -129,22 +141,23 @@ export function Footer() {
       </div>
       <div className="footer-mobile-groups">
         <details className="footer-mobile-group">
-          <summary><span>Product</span><span className="footer-plus" aria-hidden="true" /></summary>
-          <div className="footer-mobile-links">{links.slice(1,5).map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
+          <summary><span>Quick links</span><span className="footer-plus" aria-hidden="true" /></summary>
+          <div className="footer-mobile-links">{links.map(([label,href]) => <Link key={href} href={href}>{label}</Link>)}</div>
         </details>
         <details className="footer-mobile-group">
           <summary><span>Explore</span><span className="footer-plus" aria-hidden="true" /></summary>
           <div className="footer-mobile-links"><Link href="/features/qr-attendance">QR attendance</Link><Link href="/features/fee-management">Tuition fees</Link><Link href="/features/student-management">Student management</Link><Link href="/features/class-scheduling">Class scheduling</Link></div>
         </details>
         <details className="footer-mobile-group">
-          <summary><span>Get in touch</span><span className="footer-plus" aria-hidden="true" /></summary>
-          <div className="footer-mobile-links"><Link href="/contact">Contact</Link><Link href="/book-demo" data-event="book_demo_click">Book a demo</Link>{site.email && <a href={"mailto:" + site.email} data-event="contact_click">{site.email}</a>}{site.whatsapp && <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click">WhatsApp</a>}<FooterSocials /></div>
+          <summary><span>Legal</span><span className="footer-plus" aria-hidden="true" /></summary>
+          <div className="footer-mobile-links"><Link href="/privacy-policy">Privacy policy</Link><Link href="/terms-and-conditions">Terms &amp; Conditions</Link><Link href="/payment-policy">Payment policy</Link></div>
         </details>
       </div>
     </div>
 
     <div className="footer-bottom">
       <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
+      <FooterSocials />
     </div>
     </div></footer>;
 }

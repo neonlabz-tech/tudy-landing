@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, GraduationCap, Layers3, Maximize2, UserRound, X } from "lucide-react";
+import { ChevronDown, GraduationCap, Layers3, Maximize2, Pause, Play, UserRound, Volume2, VolumeX, X } from "lucide-react";
 import { portals } from "@/config/site";
 import { HowItWorksFilm } from "./how-it-works-film";
 
@@ -38,6 +38,97 @@ const WORKFLOW_STEPS = [
     detail: "Review batch-by-batch performance, outstanding balances, and monthly income and expenses.",
   },
 ] as const;
+
+export function WorkflowLaptopVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+      setPlaying(true);
+    } else {
+      video.pause();
+      setPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
+  const seek = (event: React.MouseEvent<HTMLDivElement>) => {
+    const video = videoRef.current;
+    if (!video || !video.duration) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    video.currentTime = ratio * video.duration;
+    setProgress(ratio * 100);
+  };
+
+  return (
+    <div className="workflow-video-wrap">
+      <video
+        ref={videoRef}
+        className="workflow-laptop-video"
+        src="/videos/T%2001_1.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        disablePictureInPicture
+        preload="metadata"
+        aria-label="Tudy platform walkthrough video"
+        onClick={togglePlay}
+        onContextMenu={(e) => e.preventDefault()}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={() => {
+          const video = videoRef.current;
+          if (video && video.duration) {
+            setProgress((video.currentTime / video.duration) * 100);
+          }
+        }}
+      />
+      <div className="workflow-video-controls">
+        <button
+          type="button"
+          className="workflow-vc-btn"
+          onClick={togglePlay}
+          aria-label={playing ? "Pause video" : "Play video"}
+        >
+          {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
+        </button>
+        <div
+          className="workflow-vc-track"
+          role="progressbar"
+          aria-label="Video progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+          onClick={seek}
+        >
+          <div className="workflow-vc-fill" style={{ width: `${progress}%` }} />
+        </div>
+        <button
+          type="button"
+          className="workflow-vc-btn"
+          onClick={toggleMute}
+          aria-label={muted ? "Unmute video" : "Mute video"}
+        >
+          {muted ? <VolumeX size={15} aria-hidden /> : <Volume2 size={15} aria-hidden />}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export function WorkflowFullscreenTrigger() {
   const [open, setOpen] = useState(false);

@@ -4,7 +4,7 @@ import { DemoBand, PageIntro } from "@/components/layout";
 import {
   MobilePortalTabs,
   VerticalWorkflowTimeline,
-  WorkflowFullscreenTrigger,
+  WorkflowLaptopVideo,
 } from "@/components/how-it-works-mobile";
 import { PortalCards } from "@/components/sections";
 import { metadata as pageMetadata } from "@/lib/seo";
@@ -27,15 +27,13 @@ export default function HowItWorks() {
             <div className="workflow-laptop-lid">
               <span className="workflow-laptop-camera" aria-hidden="true" />
               <div className="workflow-laptop-screen">
-                <Image src="/images/tudy-logo.png" width={1024} height={583} alt={site.name}
-                  sizes="(max-width: 640px) 120px, 210px" />
-                <WorkflowFullscreenTrigger />
+                <WorkflowLaptopVideo />
               </div>
             </div>
             <div className="workflow-laptop-base" aria-hidden="true" />
           </div>
           <Image className="workflow-laptop-presenter" src="/images/tudy-laptop-presenter.webp"
-            width={560} height={603} alt="" sizes="(max-width: 640px) 24vw, 230px" />
+            width={560} height={603} alt="" sizes="(max-width: 640px) 24vw, 190px" />
         </figure>
       </section>
       <section className="section">

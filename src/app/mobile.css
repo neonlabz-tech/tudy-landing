@@ -315,10 +315,11 @@
   }
 
   .footer-bottom {
+    display: flex;
     margin-top: 10px;
     padding-block: 12px;
-    padding-right: 0;
-    flex-direction: column;
+    padding-inline: 0;
+    flex-direction: column-reverse;
     justify-content: center;
     text-align: center;
     font-size: 0.78rem;
